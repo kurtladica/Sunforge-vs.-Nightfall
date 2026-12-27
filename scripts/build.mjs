@@ -11,14 +11,14 @@ const formats={
   '.txt':'text/plain; charset=utf-8','.svg':'image/svg+xml','.woff':'font/woff',
   '.png':'image/png','.webp':'image/webp'
 }
-export function compile(secret, out='dist'){
+export function compile(secret, out='dist', {vercel=false}={}){
   const master=Buffer.from(secret,'base64')
   if(master.length!==32)throw Error('ARCHIVE_KEY must be 32 random bytes in base64.')
   if(!['dist','.sites-runtime/preview','.sites-runtime/test'].includes(out))throw Error('Invalid output path.')
   const files={}, sealed={}
   rmSync(out,{recursive:true,force:true})
   for(const d of ['server','.openai','client/sealed'])mkdirSync(out+'/'+d,{recursive:true})
-  copyFileSync('.openai/hosting.json',out+'/.openai/hosting.json')
+  if(!vercel)copyFileSync('.openai/hosting.json',out+'/.openai/hosting.json')
   const add=(src,name)=>{
     const bytes=readFileSync(src)
     if(/^\/stash\/[0-9a-f]{24}\.bin$/.test(name)){
@@ -39,6 +39,7 @@ export function compile(secret, out='dist'){
   }
   for(const entry of readdirSync('archive',{recursive:true,withFileTypes:true})){
     if(entry.isDirectory())continue
+    if(vercel && /^[0-9a-f]{24}\.bin\.gz$/.test(entry.name))continue
     if(!entry.isFile())throw Error('Irregular input')
     const src=entry.parentPath+'/'+entry.name
     const name=src.slice('archive'.length)

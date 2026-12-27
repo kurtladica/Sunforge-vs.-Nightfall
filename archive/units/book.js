@@ -97,13 +97,16 @@ function start(key,run){
  controls();load()
 }
 // Authenticate the block once, then decode the selected frames.
-async function read(key,signal){
+async function read(key,signal,blocks){
  if(cache.has(key))return cache.get(key);
  const [file,offset,n,w,h]=assets[key];
  if(!/^[a-f0-9]{24}\.bin$/.test(file))throw Error();
- const res=await privateFetch('../stash/'+file,{signal});
- if(!res.ok)throw Error();
- const data=await res.blob();
+ // The three boss fall strips share a single encrypted block.
+ if(!blocks.has(file))blocks.set(file,privateFetch('../stash/'+file,{signal}).then(res=>{
+   if(!res.ok)throw Error();
+   return res.blob()
+ }));
+ const data=await blocks.get(file);
  const url=URL.createObjectURL(data.slice(offset,offset+n,'image/png'));
  try{
   let im=new Image();im.src=url;await im.decode();signal.throwIfAborted();
@@ -114,9 +117,10 @@ async function read(key,signal){
 async function load(){
  job?.abort();const req=job=new AbortController();
  frames=null;ctx.clearRect(0,0,canvas.width,canvas.height);$('loading').hidden=false;$('retry').hidden=true;
- const names=new Set(mode==='death'?[unit.fall.file,unit.burst.file]:parts.map(x=>x.sheet.file));
+ const names=new Set(mode==='death'?[...(unit.fall.strips||[unit.fall.file]),unit.burst.file]:parts.map(x=>x.sheet.file));
  try{
-  const decoded=await Promise.all([...names].map(async key=>[key,await read(key,req.signal)]));
+  const blocks=new Map();
+  const decoded=await Promise.all([...names].map(async key=>[key,await read(key,req.signal,blocks)]));
   if(req!==job)return;
   frames=new Map(decoded);
   for(const [name,img] of frames){cache.delete(name);cache.set(name,img)}
@@ -152,7 +156,10 @@ function draw(){
  }
  if(mode==='death'){
   const f=unit.fall,e=unit.burst,t=tick-e.delay;
-  stamp(f,Math.min(f.n-1,Math.floor(tick*f.fps)),0,-Math.max(0,alt+f.alt),f.scale);
+  const strip=f.strips?Math.min(f.strips.length-1,Math.floor(tick/f.stepTicks)):0;
+  const sheet=f.strips?{...f,file:f.strips[strip],n:f.cols}:f;
+  const local=tick-strip*(f.stepTicks||0);
+  stamp(sheet,Math.min(sheet.n-1,Math.floor(local*f.fps)),0,-Math.max(0,alt+f.alt),f.scale);
   if(t>=0&&t<e.duration)stamp(e,Math.min(e.n-1,Math.floor(t*e.fps)),0,-(alt+e.alt),e.scale+(e.end-e.scale)*t/e.duration,1-t/e.duration)
  }else{
   let cursor=tick;

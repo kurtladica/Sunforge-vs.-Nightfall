@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node scripts/vercel-build.mjs",
+  "outputDirectory": "dist/client",
+  "git": { "deploymentEnabled": false },
+  "functions": {
+    "api/archive.js": { "includeFiles": "dist/server/**" }
+  },
+  "rewrites": [
+    { "source": "/", "destination": "/api/archive?resource=index.html" },
+    { "source": "/:path*", "destination": "/api/archive?resource=:path*" }
+  ],
+  "headers": [
+    {
+      "source": "/sealed/:file*",
+      "headers": [
+        { "key": "Content-Type", "value": "application/octet-stream" },
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+      ]
+    }
+  ]
+}

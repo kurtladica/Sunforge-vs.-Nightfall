@@ -10,7 +10,7 @@ import zipfile
 root = Path(__file__).resolve().parent / "archive"
 store = root / "stash"
 manifests = sorted(store.glob("*.json"))
-assert len(manifests) == 17
+assert len(manifests) == 18
 for entry in manifests:
     release = json.loads(entry.read_bytes())
     output = bytearray(release["bytes"])
@@ -23,7 +23,7 @@ for entry in manifests:
     assert hashlib.sha256(output).hexdigest() == release["sha256"], entry
     with zipfile.ZipFile(io.BytesIO(output)) as mod:
         assert mod.testzip() is None and "mod-info.txt" in mod.namelist()
-        if entry.stem == "3.5":
+        if entry.stem == "3.6":
             book = json.loads((root / "roster.json").read_bytes())
             for image, (key, offset, length, _, _) in book["assets"].items():
                 with (store / key).open("rb") as f:
@@ -40,6 +40,15 @@ for u in units:
     assert u["abilities"] and u["main"]["stats"] and u["fall"]["n"]
     assert (root / "portraits" / (u["id"] + ".png")).is_file()
     assert {"idle", "moving"} <= u["main"]["body"].keys()
+    if u['faction']=='Bosses':
+        fall=u['fall']
+        assert len(fall['strips'])==3 and fall['n']==48
+        assert fall['duration']==len(fall['strips'])*fall['stepTicks']
+        for strip in fall['strips']:
+            assert book['assets'][strip][3:]==[fall['cols']*fall['w'],fall['h']]
+        b=u['main']['body']
+        assert book['assets'][b['file']][3:]==[b['cols']*b['w'],8*b['step']*b['h']]
+        assert b['attack'][1]+1==b['cols']*b['step']
     action = "attack" if u["armed"] else "work"
     assert action in u.get("raised", u["main"]["body"])
-print("Verified 17 releases in both formats and all 95 entries.")
+print("Verified 18 releases in both formats and all 95 entries.")

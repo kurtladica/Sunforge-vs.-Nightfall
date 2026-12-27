@@ -27,8 +27,9 @@ function reply(body, status=200, type='text/plain; charset=utf-8', headers={}) {
 function redirect(location, headers={}) {
   return reply(null,303,'text/plain',{Location:location,...headers})
 }
-function cookie(value,age) {
-  return {'Set-Cookie': cookieName + '=' + value + '; Path=/; Secure; HttpOnly; SameSite=None; Partitioned; Max-Age=' + age}
+function cookie(value,age,standalone=false) {
+  const mode=standalone?'SameSite=Strict':'SameSite=None; Partitioned'
+  return {'Set-Cookie': cookieName+'='+value+'; Path=/; Secure; HttpOnly; '+mode+'; Max-Age='+age}
 }
 function file(path,head) {
   if(!Object.hasOwn(FILES,path)) return reply('File not found.',404)
@@ -71,6 +72,12 @@ async function unlock(req,env,account,now){
   const path=form.get('next')==='/units/'?'/units/':'/'
   const password=form.get('password')||''
   if(!password||password.length>256)return signIn(path,'Enter your admin password.',400)
+  if(env.AUTH){
+    const outcome=env.AUTH.login(req,password,now,lifetime)
+    if(outcome.blocked)return signIn(path,'Too many attempts. Try again in five minutes.',429)
+    if(!outcome.token)return signIn(path,'Incorrect password. Try again.',401)
+    return redirect(path,cookie(outcome.token,lifetime,true))
+  }
   // One atomic allowance per attempt, even when several requests arrive together.
   const allowed=await env.DB.prepare(
     'INSERT INTO archive_attempts (account,attempts,reset_at) VALUES (?1,1,?2) '+
@@ -94,24 +101,30 @@ async function handle(req,env){
   const url=new URL(req.url)
   const path=url.pathname, head=req.method==='HEAD', get=head||req.method==='GET'
   if(get && publicFiles.has(path))return file(path,head)
-  if(!env.DB||!env.ADMIN_VERIFIER||!env.ADMIN_PEPPER||!env.ARCHIVE_KEY)return reply('Archive temporarily locked.',503)
+  if(!env.ARCHIVE_KEY||(!env.AUTH&&(!env.DB||!env.ADMIN_VERIFIER||!env.ADMIN_PEPPER)))return reply('Archive temporarily locked.',503)
   const now=Math.floor(Date.now()/1000)
-  const account=await digest(req.headers.get('oai-authenticated-user-id')||'private-archive')
+  const account=env.AUTH?null:await digest(req.headers.get('oai-authenticated-user-id')||'private-archive')
   if(!get){
     if(req.method!=='POST'||!['/lock','/unlock'].includes(path))return reply('Method not allowed.',405)
     const site=req.headers.get('Sec-Fetch-Site')
     if(req.headers.get('Origin')!==url.origin || (site && site!=='same-origin'))return reply('Use the archive sign-in page.',403)
     if(path==='/unlock')return unlock(req,env,account,now)
+    if(env.AUTH)return redirect('/',cookie('',0,true))
     const hash=await sessionHash(req,env,account)
     if(hash)await env.DB.prepare('DELETE FROM archive_sessions WHERE token_hash=?1').bind(hash).run()
     return redirect('/',cookie('',0))
   }
   if(path==='/units')return redirect('/units/')
   if(path==='/unlock'||path==='/lock')return redirect('/')
-  const hash=await sessionHash(req,env,account)
-  const session=hash && await env.DB.prepare(
-    'SELECT expires FROM archive_sessions WHERE token_hash=?1 AND expires>?2'
-  ).bind(hash,now).first()
+  let session
+  if(env.AUTH){
+    session=env.AUTH.read(req,cookieName,now)
+  }else{
+    const hash=await sessionHash(req,env,account)
+    session=hash && await env.DB.prepare(
+      'SELECT expires FROM archive_sessions WHERE token_hash=?1 AND expires>?2'
+    ).bind(hash,now).first()
+  }
   if(!session) return pages.has(path)?signIn(path,'',200,head):reply(head?null:'Sign in to open the archive.',401)
   if(path==='/session')return reply(head?null:JSON.stringify({remaining:session.expires-now}),200,'application/json')
   if(Object.hasOwn(SEALED,path)){

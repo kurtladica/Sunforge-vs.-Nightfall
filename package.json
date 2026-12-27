@@ -2,10 +2,12 @@
   "name": "sunforge-nightfall",
   "private": true,
   "type": "module",
+  "engines": {"node": "24.x"},
   "scripts": {
     "build": "node scripts/build.mjs",
     "validate": "node scripts/validate-artifact.mjs",
-    "test": "node scripts/check.mjs",
+    "test": "node scripts/check.mjs && node scripts/check-vercel.mjs",
+    "build:vercel": "node scripts/vercel-build.mjs",
     "dev": "node scripts/preview.mjs"
   }
 }

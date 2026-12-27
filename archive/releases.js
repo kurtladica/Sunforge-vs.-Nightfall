@@ -1,5 +1,7 @@
 import {sizes} from './sizes.js';
 const notes=[
+ ['3.6','Rise of the Colossi','Three larger bosses, restored siege weapons and bigger strongholds.',
+ 'Face a rebuilt Cinderclaw, Tempest Roc and Drowned King with new movement, attack and death animations. Catapults, trebuchets and the other siege defenses have their original mechanisms again. Buildings are about 20% larger and tower upgrades keep their height.'],
  ['3.5','Wild Hunt','Three roaming bosses, bounty rewards, and 14 redesigned naval units.',
  'Hunt Cinderclaw, the Tempest Roc, or the Drowned King. The last hit earns 4,000 credits and 20% extra damage for 20 minutes. Another kill refreshes the timer. All 14 naval units have new sailing, attack, and sinking animations.'],
  ['3.4','Tides of War','Two fleets, six sea structures, and upgraded castles and defenses.',
