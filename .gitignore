@@ -1,0 +1,16 @@
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.key
+*.pem
+*.log
+*.map
+**/.DS_Store
+node_modules/
+.wrangler/
+.openai/
+*.p12
+*.pfx
+*.credentials
+*.local
