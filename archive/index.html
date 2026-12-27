@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
-  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="same-origin">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0b10">
@@ -14,6 +14,7 @@
   <link rel="preload" href="art/duel.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="app.css">
   <script type="module" src="app.js"></script>
+  <script type="module" src="/session.js"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -42,6 +43,9 @@
       <a href="#versions">Versions</a>
       <a href="#install">Install guide</a>
       <a href="#credits">Credits</a>
+      <form class="lock-form" action="/lock" method="post">
+        <button type="submit" title="Lock archive" aria-label="Lock archive"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span>Lock</span></button>
+      </form>
     </nav>
     <a class="btn topdownload" href="#download/3.5"><svg class="i"><use href="#download"/></svg>Download</a>
     <button id="menubtn" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><svg class="i"><use href="#menu"/></svg></button>

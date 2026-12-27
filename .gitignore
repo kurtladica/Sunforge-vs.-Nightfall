@@ -9,8 +9,9 @@
 **/.DS_Store
 node_modules/
 .wrangler/
-.openai/
 *.p12
 *.pfx
 *.credentials
 *.local
+dist/
+.sites-runtime/

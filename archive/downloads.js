@@ -1,5 +1,6 @@
+import {privateFetch} from './private.js';
 // Each release is a byte map. Reused sprites and music have a single immutable copy.
-export async function assemble(version,size,signal,report,get=fetch) {
+export async function assemble(version,size,signal,report,get=privateFetch) {
   if(!/^(original|[23]\.[0-9])$/.test(version)) throw new Error('Unknown version');
   const read=async (url,len)=>{
     for(let i=0;i<3;i++){

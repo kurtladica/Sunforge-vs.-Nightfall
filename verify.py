@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import zipfile
 
-root = Path(__file__).resolve().parent / "dist"
+root = Path(__file__).resolve().parent / "archive"
 store = root / "stash"
 manifests = sorted(store.glob("*.json"))
 assert len(manifests) == 17

@@ -1,3 +1,4 @@
+import {privateFetch} from '../private.js';
 const $=id=>document.getElementById(id),canvas=$('sprite'),ctx=canvas.getContext('2d'),cache=new Map();
 const el=(tag,text,cls)=>{let node=document.createElement(tag);if(text!=null)node.textContent=text;if(cls)node.className=cls;return node};
 const fmt=v=>typeof v==='number'?v.toLocaleString('en-US'):v;
@@ -95,17 +96,15 @@ function start(key,run){
  canvas.setAttribute('aria-label',unit.name+' · '+$('clips').querySelector('[aria-pressed=true]').textContent+' animation');
  controls();load()
 }
-// Read just the selected frames from v3.5. Some file hosts return the entire block.
+// Authenticate the block once, then decode the selected frames.
 async function read(key,signal){
  if(cache.has(key))return cache.get(key);
  const [file,offset,n,w,h]=assets[key];
  if(!/^[a-f0-9]{24}\.bin$/.test(file))throw Error();
- const path='../stash/'+file;
- let res=await fetch(path,{signal,headers:{Range:'bytes='+offset+'-'+(offset+n-1)}});
- if(!res.ok)res=await fetch(path,{signal});
+ const res=await privateFetch('../stash/'+file,{signal});
  if(!res.ok)throw Error();
- const data=await res.blob(),base=res.status===206?0:offset;
- const url=URL.createObjectURL(data.slice(base,base+n,'image/png'));
+ const data=await res.blob();
+ const url=URL.createObjectURL(data.slice(offset,offset+n,'image/png'));
  try{
   let im=new Image();im.src=url;await im.decode();signal.throwIfAborted();
   if(im.naturalWidth!==w||im.naturalHeight!==h)throw Error();
@@ -186,7 +185,7 @@ function fromURL(){
 }
 window.addEventListener('hashchange',fromURL);
 async function init(){
- const res=await fetch('../roster.json');if(!res.ok)throw Error();
+ const res=await privateFetch('../roster.json');if(!res.ok)throw Error();
  ({roster,assets}=await res.json());filter(false);fromURL();
  if(!unit)select(roster.find(r=>r.id==='crownfire'))
 }

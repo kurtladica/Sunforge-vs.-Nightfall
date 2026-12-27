@@ -1,0 +1,35 @@
+@font-face{font-family:Crown;src:url('/fonts/crown.woff') format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:DM;src:url('/fonts/sans.woff') format('woff');font-display:swap}
+@font-face{font-family:DM;src:url('/fonts/strong.woff') format('woff');font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+html{background:#090a10;color-scheme:dark}
+body{margin:0;color:#f6f3ef;background:linear-gradient(90deg,#070810fa 0%,#090910e8 25%,#090a11b0 43%,#09091027 72%),linear-gradient(0deg,#09091180,transparent 42%),url('/art/duel.webp') 68% center/cover no-repeat;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:3rem max(7vw,2rem);font:1rem/1.45 DM,system-ui,sans-serif}
+main{width:min(100%,26rem)}
+.seal{display:flex;align-items:center;gap:1rem;color:#f6d59e;font-size:.88rem;text-transform:uppercase;font-weight:700;letter-spacing:.17em}
+h1{font:700 clamp(4rem,6.2vw,6.6rem)/.91 Crown,Georgia,serif;letter-spacing:-.052em;text-transform:uppercase;margin:2rem 0 2.75rem;color:#ffda92;text-shadow:0 4px 22px #08070c99}
+h1 span{font:700 .28em/1.5 Crown,Georgia,serif;letter-spacing:.06em;display:block;margin-left:.25rem;color:#f4ede1}
+h1 strong{color:#dcc4ff;font-weight:inherit}
+form{width:min(100%,23.5rem)}
+label{display:block;font-weight:700;margin:0 0 .6rem}
+button,input{font:inherit;color:inherit;border:0;background:none}
+button{cursor:pointer}
+.field{display:flex;align-items:center;border:1px solid #7d7887;border-radius:8px;background:#100f18f2;gap:.7rem;padding-left:.95rem;min-height:3.4rem;color:#d0cdd9}
+.field:focus-within{border-color:#ffce80;box-shadow:0 0 0 3px #f4c57429}
+input{width:100%;min-width:0;padding:.85rem 0;outline:none;color:white;font-size:1.05rem}
+input::placeholder{color:#aaa6b4}
+.icon{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;flex:none}
+#reveal{padding:.65rem .95rem;line-height:0}
+#reveal[aria-pressed=false] .slash{display:none}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.open{width:100%;font-weight:700;padding:.95rem 1rem;background:linear-gradient(#ffda94,#eab45d);border-radius:8px;color:#211708;margin-top:1.2rem;min-height:3.3rem;border:1px solid #ffdf9f;box-shadow:0 6px 25px #0005}
+.open:hover{filter:brightness(1.07)}
+#notice{margin:.75rem 0 0;color:#ffbcb1}
+#notice:empty{display:none}
+@media(max-width:740px){
+ body{align-items:flex-end;justify-content:center;padding:30vh 1.5rem max(3rem,9svh);background:linear-gradient(0deg,#090a10 8%,#090a10ee 39%,#090a1090 65%,#090a1010 100%),url('/art/duel.webp') 77% top/auto 68svh no-repeat,#090a10}
+ .seal{gap:.7rem;font-size:.81rem}.seal img{height:42px;width:42px}
+ h1{font-size:clamp(3.15rem,15vw,4.65rem);margin:1.25rem 0 1.65rem}
+ h1 span{line-height:1.25}
+ form{width:100%}
+}
+@media(max-height:560px){body{padding-block:1.6rem}.seal img{width:36px;height:36px}h1{font-size:2.8rem;margin:1rem 0}}

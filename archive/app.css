@@ -209,3 +209,9 @@ h1{font-size:clamp(3.7rem,13.85vw,5.1rem);margin:18px auto 14px}.intro{width:100
 @media(max-width:1160px) and (min-width:941px){.bar{gap:24px}nav{gap:18px}nav a{font-size:.9rem}.bar .topdownload{padding-inline:10px}.bar .brand{font-size:1rem;gap:6px}.bar .brand img{width:32px}}
 @media(max-width:805px) and (min-width:741px){.herobuttons .btn{font-size:.89rem;padding:0 10px}}
 @media(max-width:400px){.herobuttons .btn{font-size:.9rem;padding:0 10px}.herobuttons .ghost .i{display:none}}
+
+.lock-form button{display:flex;align-items:center;gap:.45rem;color:#f2cf8d;min-height:44px;font-weight:700}
+.lock-form button:hover{color:#ffe2a3}
+.lock-form button:focus-visible{outline:2px solid #ffdd94;outline-offset:2px}
+@media(min-width:941px){.lock-form button span{display:none}.bar{gap:clamp(14px,2.5vw,44px)}nav{gap:clamp(15px,2.1vw,40px)}}
+@media(max-width:940px){.lock-form button{padding:15px 5%;width:100%}}
