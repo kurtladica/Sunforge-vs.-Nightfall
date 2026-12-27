@@ -9,7 +9,7 @@ const lifetime = 4 * 3600
 const publicFiles = new Set(['/gate.css', '/gate.js', '/art/sigil.svg','/art/duel.webp',
   '/fonts/crown.woff', '/fonts/sans.woff', '/fonts/strong.woff'])
 const pages = new Map([['/', '/index.html'],['/index.html','/index.html'],
-  ['/units/','/units/index.html'],['/units/index.html','/units/index.html']])
+  ['/units','/units/index.html'],['/units/','/units/index.html'],['/units/index.html','/units/index.html']])
 const policy = [
   "default-src 'none'", "script-src 'self'", "style-src 'self'", "img-src 'self' blob:",
   "font-src 'self'", "connect-src 'self'", "base-uri 'none'", "form-action 'self'",
@@ -38,7 +38,7 @@ function file(path,head) {
 }
 function signIn(path,error='',status=200,head=false) {
   const page=FILES['/gate.html'][1]
-    .replace('RETURN_PAGE',path.startsWith('/units') ? '/units/' : '/')
+    .replace('RETURN_PAGE',path.startsWith('/units') ? '/units' : '/')
     .replace('ACCESS_MESSAGE',error)
   return reply(head ? null : page,status,'text/html; charset=utf-8',status===429?{'Retry-After':'300'}:{})
 }
@@ -69,7 +69,7 @@ async function unlock(req,env,account,now){
     body+=new TextDecoder().decode(value)
   }
   const form=new URLSearchParams(body)
-  const path=form.get('next')==='/units/'?'/units/':'/'
+  const path=['/units','/units/'].includes(form.get('next'))?'/units':'/'
   const password=form.get('password')||''
   if(!password||password.length>256)return signIn(path,'Enter your admin password.',400)
   if(env.AUTH){
@@ -114,7 +114,6 @@ async function handle(req,env){
     if(hash)await env.DB.prepare('DELETE FROM archive_sessions WHERE token_hash=?1').bind(hash).run()
     return redirect('/',cookie('',0))
   }
-  if(path==='/units')return redirect('/units/')
   if(path==='/unlock'||path==='/lock')return redirect('/')
   let session
   if(env.AUTH){

@@ -17,7 +17,6 @@ export default {
       if (!/^[a-zA-Z0-9_.\/-]+$/.test(name) || name.includes('..')) return new Response(null,{status:404})
       url.pathname='/'+name
     }
-    if(url.pathname==='/units') url.pathname='/units/'
     url.search=''
     const req=new Request(url, {
       method:request.method, headers:request.headers,

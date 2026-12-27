@@ -9,7 +9,7 @@ const origin='https://testing.example'
 const start=async variant=>(await import('../api/archive.js?'+variant)).default
 const send=(app,path,options={})=>app.fetch(new Request(new URL(path,origin),options))
 const post=(app,path,password,site=origin,ip='192.0.2.1')=>send(app,path,{
-  method:'POST',headers:{origin:site,'x-real-ip':ip},body:new URLSearchParams({password,next:'/units/'})
+  method:'POST',headers:{origin:site,'x-real-ip':ip},body:new URLSearchParams({password,next:'/units'})
 })
 delete process.env.ADMIN_PASSWORD
 const locked=await start('locked')
@@ -19,6 +19,8 @@ const app=await start('instance1')
 const other=await start('instance2')
 const GET=(path,cookie='')=>send(app,path,{headers:{cookie}})
 assert.match(await (await GET('/api/archive?resource=index.html')).text(),/Admin password/)
+assert.equal(JSON.parse(readFileSync('vercel.json','utf8')).trailingSlash,false)
+assert.match(await (await GET('/units')).text(),/name="next" value="\/units"/)
 for(const path of ['/roster.json','/stash/3.6.json','/units/book.js','/api/archive?resource=app.js','/portraits/drownking.png']){
   assert.equal((await GET(path)).status,401)
 }
@@ -27,15 +29,26 @@ for(let i=0;i<5;i++)assert.equal((await post(app,'/unlock','bad')).status,401)
 assert.equal((await post(app,'/unlock',password)).status,429)
 const ok=await post(app,'/api/archive?resource=unlock',password,origin,'192.0.2.2')
 assert.equal(ok.status,303)
-assert.equal(ok.headers.get('location'),'/units/')
+assert.equal(ok.headers.get('location'),'/units')
 const field=ok.headers.get('set-cookie')
 assert.match(field,/Secure; HttpOnly; SameSite=Strict; Max-Age=14400/)
 const cookie=field.split(';')[0]
 assert.equal((await send(other,'/session',{headers:{cookie}})).status,200)
 assert.equal((await GET('/session',cookie+'1')).status,401)
 assert.equal((await other.fetch(new Request('https://another.example/session',{headers:{cookie}}))).status,401)
-assert.match(await (await GET('/api/archive?resource=units',cookie)).text(),/Rise of the Colossi/)
-assert.match(await (await GET('/',cookie)).text(),/Download v3.6/)
+const home=await (await GET('/',cookie)).text()
+assert.match(home,/Download v3.6/)
+assert.equal(home.match(/href="\/units"/g)?.length,2)
+for(const path of ['/units','/units/','/units/index.html','/api/archive?resource=units']){
+  const page=await (await GET(path,cookie)).text()
+  assert.match(page,/id="sprite"/)
+  assert.match(page,/href="\/units" class="active"/)
+}
+for(const file of ['book.js','book.css']){
+  const asset=await GET('/api/archive?resource=units%2F'+file,cookie)
+  assert.equal(asset.status,200)
+  assert.match(asset.headers.get('content-type'),file.endsWith('.js')?/javascript/:/css/)
+}
 for(const file of ['/.env','/worker/index.js','/archive/index.html','/dist/server/index.js','/dist/server/config.json','/server/config.json']){
   assert.equal((await GET(file,cookie)).status,404)
 }

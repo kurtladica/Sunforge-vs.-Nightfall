@@ -36,7 +36,7 @@ export async function check(password,config,out){
   env.DB.sql.exec('UPDATE archive_attempts SET reset_at=0')
   const ok=await login(password,'/units/')
   assert.equal(ok.status,303)
-  assert.equal(ok.headers.get('location'),'/units/')
+  assert.equal(ok.headers.get('location'),'/units')
   const field=ok.headers.get('set-cookie')
   for(const flag of ['HttpOnly','Secure','Partitioned','Max-Age=14400'])assert(field.includes(flag))
   const cookie=field.split(';')[0]
