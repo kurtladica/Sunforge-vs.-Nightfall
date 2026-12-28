@@ -6,7 +6,10 @@ const icon=id=>'<svg class="i" aria-hidden="true"><use href="#'+id+'"/></svg>';
 const mb=bytes=>(bytes/1000000).toFixed(1)+' MB';
 const dialog=$('panel'), panel=$('panelbody'), query=$('query'), series=$('series');
 let expanded=false, activeRequest, currentFile, currentPack, focusFrom=null;
-function illustration(i){
+function illustration(index){
+  // The two sprite sheets cover the original 18 releases, newest first.
+  const i=index-(releases.length-18);
+  if(i<0)return '<div aria-hidden="true" class="art hunt"></div>';
   return '<div aria-hidden="true" class="art '+(i<9?'':'second')+' scene'+i+'"></div>';
 }
 function drawArchive(){

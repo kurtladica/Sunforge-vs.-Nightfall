@@ -1,12 +1,12 @@
 # Sunforge vs Nightfall
 
-Private archive of 18 Rusted Warfare releases, from Sunforge Legion to v3.6 Rise of the Colossi. The encyclopedia includes 46 Sunforge units, 46 Nightfall units and three bosses.
+Private archive of 19 Rusted Warfare releases, from Sunforge Legion to v3.9.1 Fury of the Hunt. The v3.6 encyclopedia includes 46 Sunforge units, 46 Nightfall units and three bosses.
 
 ## Manual Vercel deployment
 
 1. In [Vercel New Project](https://vercel.com/new), import the private GitHub repository. Keep the repository root and choose **Other**. The project reads the build command and output directory from `vercel.json`.
 2. Under **Environment Variables**, add `ADMIN_PASSWORD` for Production. Enter a new, unique password as the value and mark it sensitive. Without this variable, the archive stays locked. Set a separate password for Preview only if needed.
-3. Click **Deploy**. Test the lock screen in a private window, sign in, download v3.6 and try the encyclopedia. Use **Lock** to sign out. Automatic deployments from Git pushes are disabled.
+3. Click **Deploy**. Test the lock screen in a private window, sign in, download v3.9.1 and try the encyclopedia. Use **Lock** to sign out. Automatic deployments from Git pushes are disabled.
 
 ### From a local folder
 

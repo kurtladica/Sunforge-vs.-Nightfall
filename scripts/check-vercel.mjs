@@ -2,7 +2,7 @@ import {strict as assert} from 'node:assert'
 import {createHash,randomBytes} from 'node:crypto'
 import {readFileSync,readdirSync} from 'node:fs'
 import {access} from './vercel-auth.mjs'
-import {assemble} from '../archive/downloads.js'
+import {assemble,packaged} from '../archive/downloads.js'
 import './vercel-build.mjs'
 
 const origin='https://testing.example'
@@ -21,7 +21,7 @@ const GET=(path,cookie='')=>send(app,path,{headers:{cookie}})
 assert.match(await (await GET('/api/archive?resource=index.html')).text(),/Admin password/)
 assert.equal(JSON.parse(readFileSync('vercel.json','utf8')).trailingSlash,false)
 assert.match(await (await GET('/units')).text(),/name="next" value="\/units"/)
-for(const path of ['/roster.json','/stash/3.6.json','/units/book.js','/api/archive?resource=app.js','/portraits/drownking.png']){
+for(const path of ['/roster.json','/stash/3.6.json','/stash/3.9.1.json','/units/book.js','/api/archive?resource=app.js','/portraits/drownking.png']){
   assert.equal((await GET(path)).status,401)
 }
 assert.equal((await post(app,'/unlock',password,'https://elsewhere.example')).status,403)
@@ -37,7 +37,8 @@ assert.equal((await send(other,'/session',{headers:{cookie}})).status,200)
 assert.equal((await GET('/session',cookie+'1')).status,401)
 assert.equal((await other.fetch(new Request('https://another.example/session',{headers:{cookie}}))).status,401)
 const home=await (await GET('/',cookie)).text()
-assert.match(home,/Download v3.6/)
+assert.match(home,/Download v3\.9\.1/)
+assert.equal(home.match(/href="#download\/3\.9\.1"/g)?.length,2)
 assert.equal(home.match(/href="\/units"/g)?.length,2)
 for(const path of ['/units','/units/','/units/index.html','/api/archive?resource=units']){
   const page=await (await GET(path,cookie)).text()
@@ -71,8 +72,17 @@ globalThis.fetch=async url=>{
 }
 const pack=await assemble('3.6',66732880,new AbortController().signal,()=>{})
 assert.equal(createHash('sha256').update(pack.data).digest('hex'),'0bd1fdeba04b90cb66aecae91202811f881dee28211574189b75cc64e8e0deeb')
+const latest=await assemble('3.9.1',66386304,new AbortController().signal,()=>{})
+for(const [zip,ext,hash] of [
+  [false,'rwmod','9ae039cbb8380067619ec738a5f17bfe066797ad441197bf5de5b082193c73be'],
+  [true,'zip','849c9295516f7d56e4776257d121414ad81b2197c38a64636095d42bac92cc7e']
+]){
+  const {name,blob}=packaged(latest,zip)
+  assert.equal(name,'Sunforge-Nightfall-v3.9.1.'+ext)
+  assert.equal(createHash('sha256').update(new Uint8Array(await blob.arrayBuffer())).digest('hex'),hash)
+}
 const bye=await send(app,'/lock',{method:'POST',headers:{origin,cookie}})
 assert.match(bye.headers.get('set-cookie'),/Max-Age=0/)
 process.env.ADMIN_PASSWORD=randomBytes(24).toString('hex')
 assert.equal((await send(await start('rotated'),'/session',{headers:{cookie}})).status,401)
-console.log('Vercel handler verified. Protected routes, forms, independent instances, expiry, rotation, and exact v3.6 download passed.')
+console.log('Vercel handler verified. Protected routes, forms, independent instances, expiry, rotation, and v3.6 download and exact v3.9.1 downloads passed.')

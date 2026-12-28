@@ -83,6 +83,7 @@ option{background-color:#191921;color:var(--light)}
 .latest:hover{border-color:#f1c274}
 .thumb{display:block;flex:0 0 clamp(154px,13.5vw,202px);border-radius:6px;overflow:hidden;aspect-ratio:1.78;position:relative;isolation:isolate;background:#211d28}
 .art{position:absolute;inset:0;background-image:url(art/first.webp);background-size:316% 321%;background-position:var(--x) var(--y);background-repeat:no-repeat;transition:transform .35s ease}
+.art.hunt{background-image:url(art/duel.webp);background-size:cover;background-position:85% center}
 .art.second{background-image:url(art/second.webp);background-size:321% 365%}
 .thumb:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #ffffff17;border-radius:inherit}
 .release:hover .art{transform:scale(1.045)}

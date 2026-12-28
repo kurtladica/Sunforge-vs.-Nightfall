@@ -25,7 +25,7 @@ export async function check(password,config,out){
   assert.equal((await send('/',{},{})).status,503)
   const blockFiles=readdirSync('archive/stash').filter(n=>n.endsWith('.bin'))
   const sample='/stash/'+blockFiles[0]
-  for(const path of ['/roster.json','/session','/units/book.js','/app.js','/stash/3.6.json','/portraits/crownfire.png',sample]){
+  for(const path of ['/roster.json','/session','/units/book.js','/app.js','/stash/3.6.json','/stash/3.9.1.json','/portraits/crownfire.png',sample]){
     assert.equal((await read(path)).status,401)
     assert.equal((await send(path,{method:'HEAD'})).status,401)
   }
@@ -76,7 +76,7 @@ export async function check(password,config,out){
       assert.equal(createHash('sha256').update(bytes).digest('hex'),pack.m.sha256)
     }
   }
-  assert.equal(releases.length,18)
+  assert.equal(releases.length,19)
   const book=await (await privateFetch('/roster.json')).json()
   assert.equal(book.roster.length,95)
   for(const row of book.roster){
@@ -90,7 +90,7 @@ export async function check(password,config,out){
   assert.equal(loggedIn.headers.get('location'),'/')
   env.DB.sql.exec('UPDATE archive_sessions SET expires=0')
   assert.equal((await read('/session',loggedIn.headers.get('set-cookie').split(';')[0])).status,401)
-  console.log('Checked 18 releases in both formats, 95 entries, logout and expiry.')
+  console.log('Checked 19 releases in both formats, 95 entries, logout and expiry.')
   env.DB.sql.close()
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){

@@ -1,5 +1,7 @@
 import {sizes} from './sizes.js';
 const notes=[
+ ['3.9.1','Fury of the Hunt','Three bosses change tactics mid-fight. Watch their crests for a warning.',
+ 'Hunt Cinderclaw, the Tempest Roc and the Drowned King. Each boss switches tactics at 65% and 30% health. The three bosses and four land titans have new animated models. This hotfix includes the High Tide fleets and buildings.'],
  ['3.6','Rise of the Colossi','Three larger bosses, restored siege weapons and bigger strongholds.',
  'Face a rebuilt Cinderclaw, Tempest Roc and Drowned King with new movement, attack and death animations. Catapults, trebuchets and the other siege defenses have their original mechanisms again. Buildings are about 20% larger and tower upgrades keep their height.'],
  ['3.5','Wild Hunt','Three roaming bosses, bounty rewards, and 14 redesigned naval units.',
