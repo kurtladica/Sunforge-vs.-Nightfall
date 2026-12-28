@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url'
 import {openDatabase,secrets} from './local.mjs'
 import {assemble,packaged} from '../archive/downloads.js'
 import {privateFetch} from '../archive/private.js'
-import {releases} from '../archive/releases.js'
+import {releases,battleground} from '../archive/releases.js'
 
 export async function check(password,config,out){
   const env={...config,DB:openDatabase()}
@@ -67,7 +67,9 @@ export async function check(password,config,out){
     assert(Buffer.from(await response.arrayBuffer()).equals(readFileSync('archive/stash/'+file)))
   }
   console.log('Sign-in, direct links, account binding, cooldown, cookies and encrypted blocks verified.')
-  for(const release of releases){
+  const catalog=[battleground,...releases]
+  assert.deepEqual(catalog.map(x=>x.id+'.json').sort(),readdirSync('archive/stash').filter(p=>p.endsWith('.json')).sort())
+  for(const release of catalog){
     const pack=await assemble(release.id,release.bytes,new AbortController().signal,()=>{})
     for(const zip of [false,true]){
       const {blob}=packaged(pack,zip)
@@ -76,7 +78,7 @@ export async function check(password,config,out){
       assert.equal(createHash('sha256').update(bytes).digest('hex'),pack.m.sha256)
     }
   }
-  assert.equal(releases.length,19)
+  assert(releases.length>=21)
   const book=await (await privateFetch('/roster.json')).json()
   assert.equal(book.roster.length,95)
   for(const row of book.roster){
@@ -90,7 +92,7 @@ export async function check(password,config,out){
   assert.equal(loggedIn.headers.get('location'),'/')
   env.DB.sql.exec('UPDATE archive_sessions SET expires=0')
   assert.equal((await read('/session',loggedIn.headers.get('set-cookie').split(';')[0])).status,401)
-  console.log('Checked 19 releases in both formats, 95 entries, logout and expiry.')
+  console.log('Checked all releases, Eclipse Strait, 95 entries, logout and expiry.')
   env.DB.sql.close()
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){

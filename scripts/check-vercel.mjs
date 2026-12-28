@@ -1,6 +1,7 @@
 import {strict as assert} from 'node:assert'
 import {createHash,randomBytes} from 'node:crypto'
 import {readFileSync,readdirSync} from 'node:fs'
+import {releases} from '../archive/releases.js'
 import {access} from './vercel-auth.mjs'
 import {assemble,packaged} from '../archive/downloads.js'
 import './vercel-build.mjs'
@@ -37,8 +38,8 @@ assert.equal((await send(other,'/session',{headers:{cookie}})).status,200)
 assert.equal((await GET('/session',cookie+'1')).status,401)
 assert.equal((await other.fetch(new Request('https://another.example/session',{headers:{cookie}}))).status,401)
 const home=await (await GET('/',cookie)).text()
-assert.match(home,/Download v3\.9\.1/)
-assert.equal(home.match(/href="#download\/3\.9\.1"/g)?.length,2)
+assert(home.includes('Download '+releases[0].label))
+assert.equal(home.split('href="#download/'+releases[0].id+'"').length-1,2)
 assert.equal(home.match(/href="\/units"/g)?.length,2)
 for(const path of ['/units','/units/','/units/index.html','/api/archive?resource=units']){
   const page=await (await GET(path,cookie)).text()

@@ -1,4 +1,4 @@
-import {releases} from './releases.js';
+import {releases,battleground} from './releases.js';
 import {assemble,packaged} from './downloads.js';
 const $=id=>document.getElementById(id);
 const $$=selector=>Array.from(document.querySelectorAll(selector));
@@ -102,8 +102,10 @@ function credits(){
     '<h3>Website artwork</h3><p>The illustrations are original AI-generated cover art. In battle, the mod uses 2.5D stick figures.</p></div>';
 }
 function download(r){
-  const versionText=r.id==='original'?'Original release':r.label+(r.index===0?' · Latest release':'');
-  panel.innerHTML='<div class="cover">'+illustration(r.index)+'</div><div class="modalText">'+
+  const map=r===battleground;
+  const artwork=map?'<img src="/art/eclipse-strait.png" class="map-cover" alt="Twin islands with three bridge routes and two southern bays">':'<div class="cover">'+illustration(r.index)+'</div>';
+  const versionText=map?'Custom map · 1v1':r.id==='original'?'Original release':r.label+(r.index===0?' · Latest release':'');
+  panel.innerHTML=artwork+'<div class="modalText">'+
     '<p class="kicker">'+versionText+'</p><h2 id="panel-title">'+r.title+'</h2>'+
     '<p class="spec">'+mb(r.bytes)+' <b>·</b> Rusted Warfare 1.15+ <b>·</b> Android &amp; PC</p><p>'+r.detail+'</p>'+
     '<div role="group" class="formats" aria-label="File format"><button class="option" data-type="mod" aria-pressed="true">'+icon('file')+'.rwmod</button>'+
@@ -118,7 +120,7 @@ function download(r){
     discardFile();save.hidden=true;save.removeAttribute('href');status.hidden=true;progress.hidden=true;
     opts.forEach(btn=>{btn.disabled=false;btn.setAttribute('aria-pressed',(btn.dataset.type==='zip')===zip)});
     $('helpline').textContent=zip?'Extract the ZIP once to get the .rwmod file.':'Import this file directly. No extraction required.';
-    take.innerHTML=icon('download')+'Download '+(zip?'ZIP':r.id==='original'?'Sunforge Legion':r.label);
+    take.innerHTML=icon('download')+'Download '+(zip?'ZIP':map?'map':r.id==='original'?'Sunforge Legion':r.label);
   }
   choose(false);
   opts.forEach(btn=>btn.onclick=()=>choose(btn.dataset.type==='zip'));
@@ -158,7 +160,7 @@ function download(r){
 }
 function route(){
   const hash=location.hash;
-  const r=releases.find(item=>hash==='#download/'+item.id);
+  const r=[battleground,...releases].find(item=>hash==='#download/'+item.id);
   if(r||hash==='#credits'){
     cancel();
     if(r)download(r);else credits();

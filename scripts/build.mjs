@@ -11,7 +11,8 @@ const formats={
   '.txt':'text/plain; charset=utf-8','.svg':'image/svg+xml','.woff':'font/woff',
   '.png':'image/png','.webp':'image/webp'
 }
-export function compile(secret, out='dist', {vercel=false}={}){
+export function compile(secret, out='dist', {vercel=false, binding='ARCHIVE_KEY'}={}){
+  if(!/^ARCHIVE_KEY(?:_[AB])?$/.test(binding))throw Error('Unexpected key binding')
   const master=Buffer.from(secret,'base64')
   if(master.length!==32)throw Error('ARCHIVE_KEY must be 32 random bytes in base64.')
   if(!['dist','.sites-runtime/preview','.sites-runtime/test'].includes(out))throw Error('Invalid output path.')
@@ -47,7 +48,7 @@ export function compile(secret, out='dist', {vercel=false}={}){
   }
   for(const suffix of ['html','js','css'])add('worker/gate.'+suffix,'/gate.'+suffix)
   if(!files['/index.html']||!files['/units/index.html']||!Object.keys(sealed).length)throw Error('Incomplete archive')
-  const worker=readFileSync('worker/index.js','utf8')+'\nconst FILES='+JSON.stringify(files)+'\nconst SEALED='+JSON.stringify(sealed)+'\n'
+  const worker=readFileSync('worker/index.js','utf8').replaceAll('env.ARCHIVE_KEY','env.'+binding)+'\nconst FILES='+JSON.stringify(files)+'\nconst SEALED='+JSON.stringify(sealed)+'\n'
   if(worker.includes(secret))throw Error('Build contains a secret')
   writeFileSync(out+'/server/index.js',worker)
   console.log('Built protected archive with',Object.keys(sealed).length,'encrypted blocks.')
@@ -61,6 +62,7 @@ export async function hiddenInput(){
   return line
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
-  const key=process.env.ARCHIVE_KEY||await hiddenInput()
-  compile(key)
+  const binding=process.argv[2]||'ARCHIVE_KEY'
+  const key=process.env[binding]||await hiddenInput()
+  compile(key,'dist',{binding})
 }

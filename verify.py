@@ -10,7 +10,8 @@ import zipfile
 root = Path(__file__).resolve().parent / "archive"
 store = root / "stash"
 manifests = sorted(store.glob("*.json"))
-assert len(manifests) == 19
+assert len(manifests) >= 22
+assert {'3.6','3.7','3.8','3.9.1','eclipse-strait'} <= {p.stem for p in manifests}
 for entry in manifests:
     release = json.loads(entry.read_bytes())
     output = bytearray(release["bytes"])
@@ -51,4 +52,4 @@ for u in units:
         assert b['attack'][1]+1==b['cols']*b['step']
     action = "attack" if u["armed"] else "work"
     assert action in u.get("raised", u["main"]["body"])
-print("Verified 19 releases in both formats and all 95 entries.")
+print(f"Verified {len(manifests)-1} releases, Eclipse Strait and 95 encyclopedia entries.")

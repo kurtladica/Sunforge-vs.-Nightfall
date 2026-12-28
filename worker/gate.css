@@ -33,3 +33,5 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  form{width:100%}
 }
 @media(max-height:560px){body{padding-block:1.6rem}.seal img{width:36px;height:36px}h1{font-size:2.8rem;margin:1rem 0}}
+
+a.open{display:block;max-width:23.5rem;text-align:center;text-decoration:none;box-sizing:border-box}

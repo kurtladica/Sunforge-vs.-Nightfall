@@ -1,3 +1,4 @@
+import {updates} from './updates.js';
 import {sizes} from './sizes.js';
 const notes=[
  ['3.9.1','Fury of the Hunt','Three bosses change tactics mid-fight. Watch their crests for a warning.',
@@ -39,4 +40,19 @@ const notes=[
  ['original','Sunforge Legion','The original single-faction army with 12 fighters and workers.',
  'Use a Builder to construct the Sunforge Hall and train your first recruits. Starweavers summon Emberlings, and Ironpicks build Amber Mines on resource pools. This release predates faction selection.']
 ];
-export const releases=notes.map(([id,title,summary,detail],index)=>({id,title,summary,detail,index,label:id==='original'?'Original':'v'+id,bytes:sizes[id]}));
+const order = id => id==='original' ? [-1] : id.split('.').map(Number);
+const compare = ([a],[b]) => {
+  const left=order(a),right=order(b);
+  for(let i=0;i<3;i++){
+    const d=(right[i]||0)-(left[i]||0);
+    if(d)return d;
+  }
+  return 0;
+};
+export const releases=notes.concat(updates).sort(compare).map(([id,title,summary,detail,bytes],index)=>({
+  id,title,summary,detail,index,label:id==='original'?'Original':'v'+id,bytes:bytes??sizes[id]
+}));
+export const battleground={
+  id:'eclipse-strait',label:'1v1 map',title:'Eclipse Strait',bytes:3015766,
+  detail:'Enable this map alongside Sunforge vs Nightfall v3.9.1. Select Eclipse Strait in Custom Maps and add one opponent. Both players can choose either army. Build a shipyard between the piers south of your base.'
+};
