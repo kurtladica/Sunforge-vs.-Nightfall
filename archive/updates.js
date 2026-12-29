@@ -9,21 +9,21 @@ export const updates=[
   [
     "4.2",
     "Wild Realms",
-    "Five rebuilt fantasy landscapes plus Eclipse Strait",
+    "Five rebuilt fantasy landscapes plus Eclipse Strait.",
     "Five rebuilt fantasy landscapes plus Eclipse Strait. Guarded bridges, six Wild Hunt bosses, animated armies and tactical icons. Includes all Reforged content. Disable previous versions and duplicate map packs. Stylized gore.",
     60802755
   ],
   [
     "4.1",
     "Reforged",
-    "92 remodeled forms with eight-way movement and new attack animations",
+    "92 remodeled forms with eight-way movement and new attack animations.",
     "92 remodeled forms with eight-way movement and new attack animations. Weapon strikes, spell bursts, naval impacts, new audio and tactical icons. Includes all six Wild Hunt bosses and six maps with guarded bridges. Disable previous versions and duplicate maps. Stylized gore.",
     55809538
   ],
   [
     "4.0",
     "Shattered Crowns",
-    "18 new recruits and 3 new three-phase bosses",
+    "18 new recruits and 3 new three-phase bosses.",
     "18 new recruits and 3 new three-phase bosses. Six Wild Hunt bosses in total. Five new maps including three 700 x 700 battlefields, plus Eclipse Strait. Cross bridges on the deck. Disable older map copies. Includes the full 3.9.1 armies and fleets. Stylized gore.",
     76063828
   ],

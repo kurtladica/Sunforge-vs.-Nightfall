@@ -54,5 +54,5 @@ export const releases=notes.concat(updates).sort(compare).map(([id,title,summary
 }));
 export const battleground={
   id:'eclipse-strait',label:'1v1 map',title:'Eclipse Strait',bytes:3015766,
-  detail:'Enable this map alongside Sunforge vs Nightfall v3.9.1. Select Eclipse Strait in Custom Maps and add one opponent. Both players can choose either army. Build a shipyard between the piers south of your base.'
+  detail:'Tidewing includes this map. Only enable this separate copy with v3.9.1. Select Eclipse Strait in Custom Maps and add one opponent. Both players can choose either army. Build a shipyard between the piers south of your base.'
 };

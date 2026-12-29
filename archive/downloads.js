@@ -1,7 +1,8 @@
 import {privateFetch} from './private.js';
 // Each release is a byte map. Reused sprites and music have a single immutable copy.
 export async function assemble(version,size,signal,report,get=privateFetch) {
-  if(!/^(original|eclipse-strait|\d+\.\d+(?:\.\d+)?)$/.test(version)) throw new Error('Unknown version');
+  const preview=version==='tidewing-preview';
+  if(!preview&&!/^(original|eclipse-strait|\d+\.\d+(?:\.\d+)?)$/.test(version)) throw new Error('Unknown version');
   const read=async (url,len)=>{
     for(let i=0;i<3;i++){
       signal.throwIfAborted();
@@ -24,8 +25,8 @@ export async function assemble(version,size,signal,report,get=privateFetch) {
       }
     }
   };
-  const m=await read(version+'.json');
-  const expected=version==='eclipse-strait'?'Eclipse-Strait.rwmod':version==='original'?'Sunforge-Legion.rwmod':null;
+  const m=await read((preview?'media/':'')+version+'.json');
+  const expected=preview?'Tidewing-Preview.mp4':version==='eclipse-strait'?'Eclipse-Strait.rwmod':version==='original'?'Sunforge-Legion.rwmod':null;
   if(m.bytes!==size||(expected ? m.filename!==expected : !/^Sunforge-[\w.-]+\.rwmod$/.test(m.filename)))throw new Error('Unexpected file');
   const data=new Uint8Array(m.bytes);
   let pos=0,copied=0;

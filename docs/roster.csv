@@ -1,0 +1,113 @@
+Faction,Unit,Movement,Role,Training building,Minimum tier,Credits,Base HP,Internal ID
+Sunforge,Ironpick,Land,Miner & builder,Sunforge Hall,T1,220,155,sf25_ironpick
+Sunforge,Sunblade,Land,Swordsman,Sunforge Hall,T1,220,195,sf25_sunblade
+Sunforge,Reedbow,Land,Archer,Sunforge Hall,T1,360,135,sf25_reedbow
+Sunforge,Gateward,Land,Spear guard,Sunforge Hall,T1,650,670,sf25_gateward
+Sunforge,Lifebloom,Land,Healer,Sunforge Hall,T1,850,310,sf25_lifebloom
+Sunforge,Fusehand,Land,Grenadier,Sunforge Hall,T1,720,205,sf25_fusehand
+Nightfall,Gravedigger,Land,Miner & builder,Nightfall Crypt,T1,220,155,sf25_gravedigger
+Nightfall,Hollow,Land,Revenant,Nightfall Crypt,T1,200,170,sf25_hollow
+Nightfall,Rattlebow,Land,Bone archer,Nightfall Crypt,T1,350,122,sf25_rattlebow
+Nightfall,Coffinguard,Land,Shield bearer,Nightfall Crypt,T1,645,739,sf25_coffinguard
+Nightfall,Marrowmend,Land,Bone healer,Nightfall Crypt,T1,850,310,sf25_marrowmend
+Nightfall,Blight,Land,Spitter,Nightfall Crypt,T1,540,255,sf25_blight
+Sunforge,Axeward,Land,Armour breaker,Sunforge Forge,T1,610,470,sf25_axeward
+Sunforge,Boltrunner,Land,Crossbow,Sunforge Forge,T1,690,194,sf25_boltrunner
+Sunforge,Twinfang,Land,Skirmisher,Sunforge Forge,T1,525,248,sf25_twinfang
+Sunforge,Dawnfist,Land,Brawler,Sunforge Forge,T1,820,500,sf25_dawnfist
+Sunforge,Tidewalker,Amphibious,Trident guard,Sunforge Forge,T1,760,535,sf25_tidewalker
+Sunforge,Dunebreaker,Land,Siege mace,Sunforge Forge,T1,1590,1110,sf25_dunebreaker
+Sunforge,Watchfire,Land,Mortar,Sunforge Forge,T1,1780,297,sf25_watchfire
+Sunforge,Bronze Spearman,Land,Spear infantry,Sunforge Forge,T1,220,195,sf25_bronze_spearman
+Sunforge,Royal Hoplite,Land,Shield guard,Sunforge Forge,T1,650,670,sf25_royal_hoplite
+Sunforge,Sand Charioteer,Land,Chariot lancer,Sunforge Forge,T1,610,470,sf25_sand_charioteer
+Sunforge,Temple Archer,Land,Recurve archer,Sunforge Forge,T1,360,135,sf25_temple_archer
+Sunforge,Lion Standard,Land,Summoner,Sunforge Forge,T1,1700,420,sf25_lion_standard
+Sunforge,Royal Duelist,Land,Twin blades,Sunforge Forge,T1,220,195,sf25_royal_duelist
+Sunforge,Shield Captain,Land,Kite shield,Sunforge Forge,T1,650,670,sf25_shield_captain
+Sunforge,Desert Slinger,Land,Stone sling,Sunforge Forge,T1,360,135,sf25_desert_slinger
+Sunforge,Oathbound Ifrit,Land,Fire brawler,Sunforge Forge,T2,1660,1350,sf25_ifrit
+Sunforge,Heliarch,Land,Shield lancer,Sunforge Forge,T2,1020,965,sf25_heliarch
+Sunforge,Prism Sage,Land,Prism caster,Sunforge Forge,T2,1540,386,sf25_prismsage
+Sunforge,Solbrand,Land,Siege knight,Sunforge Forge,T3,4460,3650,sf25_solbrand
+Sunforge,Sunshot,Land,Siege gauntlets,Sunforge Forge,T3,2410,1380,sf25_sunshot
+Nightfall,Hookjaw,Land,Hunter,Spore Pit,T1,495,331,sf25_hookjaw
+Nightfall,Cleaver,Land,Butcher,Spore Pit,T1,720,515,sf25_cleaver
+Nightfall,Widow,Land,Reaper,Spore Pit,T1,620,231,sf25_widow
+Nightfall,Bloat,Land,Spore carrier,Spore Pit,T1,770,467,sf25_bloat
+Nightfall,Bogfiend,Amphibious,Trident guard,Spore Pit,T1,730,501,sf25_bogfiend
+Nightfall,Skullthrower,Land,Bone mortar,Spore Pit,T1,1740,292,sf25_skullthrower
+Nightfall,Wormwood,Land,Thorn caster,Spore Pit,T1,1170,353,sf25_wormwood
+Nightfall,Bone Spearman,Land,Builder & spearman,Spore Pit,T1,220,155,sf25_bone_spearman
+Nightfall,Crypt Hoplite,Land,Shield guard,Spore Pit,T1,645,739,sf25_crypt_hoplite
+Nightfall,Rotted Charioteer,Land,Chariot lancer,Spore Pit,T1,495,331,sf25_rotted_charioteer
+Nightfall,Grave Archer,Land,Barbed bow,Spore Pit,T1,350,122,sf25_grave_archer
+Nightfall,Banner Wraith,Land,Summoner,Spore Pit,T1,1690,445,sf25_banner_wraith
+Nightfall,Bone Duelist,Land,Hooked blades,Spore Pit,T1,720,515,sf25_bone_duelist
+Nightfall,Spine Captain,Land,Shield guard,Spore Pit,T1,645,739,sf25_spine_captain
+Nightfall,Plague Slinger,Land,Skull sling,Spore Pit,T1,1740,292,sf25_plague_slinger
+Nightfall,Rift Imp,Land,Witchfire caster,Spore Pit,T2,1660,756,sf25_rift_imp
+Nightfall,Crypt Axe,Land,Axe guard,Spore Pit,T2,1020,895,sf25_cryptaxe
+Nightfall,Hex Seer,Land,Gravity caster,Spore Pit,T2,1540,420,sf25_hexseer
+Nightfall,Rift Reaver,Land,Scythe demon,Spore Pit,T3,4460,3210,sf25_reaver
+Nightfall,Rendfist,Land,Siege claws,Spore Pit,T3,2410,1790,sf25_rendfist
+Sunforge,Windrider,Air,Lancer,Dawn Spire,T1,990,384,sf25_windrider
+Sunforge,Skywarden,Air,Marksman,Dawn Spire,T1,2580,990,sf25_skywarden
+Sunforge,Stormrod,Land,Storm caster,Dawn Spire,T1,1380,315,sf25_stormrod
+Sunforge,Frostveil,Land,Crystal caster,Dawn Spire,T1,1520,410,sf25_frostveil
+Sunforge,Starweaver,Land,Summoner,Dawn Spire,T1,1700,420,sf25_starweaver
+Sunforge,Hammerkin,Land,Giant,Dawn Spire,T1,4500,4100,sf25_hammerkin
+Sunforge,Crownfall,Land,Titan,Dawn Spire,T1,11500,9200,sf25_crownfall
+Sunforge,War Priest,Land,Healer,Dawn Spire,T1,850,310,sf25_war_priest
+Sunforge,Golden Guard,Land,Shield guard,Dawn Spire,T1,645,739,sf25_golden_guard
+Sunforge,Ballista Crew,Land,Explosive bolts,Dawn Spire,T1,720,205,sf25_ballista_crew
+Sunforge,Royal Scout,Land,Crossbow scout,Dawn Spire,T1,690,194,sf25_royal_scout
+Sunforge,Bronze Veteran,Land,Hammer giant,Dawn Spire,T1,4500,4100,sf25_bronze_veteran
+Sunforge,Temple Mage,Land,Summoner,Dawn Spire,T1,1700,420,sf25_temple_mage
+Sunforge,Crown Champion,Land,Greatsword giant,Dawn Spire,T1,11500,9200,sf25_crown_champion
+Sunforge,Gale Wyvern,Air,Wind lancer,Dawn Spire,T2,2090,795,sf25_gale_wyvern
+Sunforge,Firekite,Air,Interceptor,Dawn Spire,T2,1240,535,sf25_firekite
+Sunforge,Lantern Ship,Air,Heavy bomber,Dawn Spire,T2,2560,1330,sf25_lanternship
+Sunforge,Crownfire Dragon,Air,Fire breath,Dawn Spire,T3,5620,2660,sf25_crownfire
+Sunforge,High Seraph,Air,Halo guard,Dawn Spire,T3,3690,1730,sf25_highseraph
+Nightfall,Nightwing,Air,Raider,Royal Haunt,T1,1050,410,sf25_nightwing
+Nightfall,Shrieker,Air,Caster,Royal Haunt,T1,1490,514,sf25_shrieker
+Nightfall,Carrion,Air,Giant,Royal Haunt,T1,3050,1520,sf25_carrion
+Nightfall,Dreadknight,Land,Scythe guard,Royal Haunt,T1,1980,1510,sf25_dreadknight
+Nightfall,Gravecaller,Land,Summoner,Royal Haunt,T1,1690,445,sf25_gravecaller
+Nightfall,Rotmaul,Land,Siege giant,Royal Haunt,T1,4350,3820,sf25_rotmaul
+Nightfall,Pale King,Land,Titan,Royal Haunt,T1,11500,8820,sf25_paleking
+Nightfall,Crypt Priest,Land,Healer,Royal Haunt,T1,850,310,sf25_crypt_priest
+Nightfall,Ghoul Guard,Land,Shield guard,Royal Haunt,T1,1980,1510,sf25_ghoul_guard
+Nightfall,Bone Ballista,Land,Corrosive bolts,Royal Haunt,T1,770,467,sf25_bone_ballista
+Nightfall,Grave Scout,Land,Claw scout,Royal Haunt,T1,620,231,sf25_grave_scout
+Nightfall,Rot Veteran,Land,Maul giant,Royal Haunt,T1,4350,3820,sf25_rot_veteran
+Nightfall,Crypt Mage,Land,Summoner,Royal Haunt,T1,1690,445,sf25_crypt_mage
+Nightfall,Pale Champion,Land,Twin blades,Royal Haunt,T1,11500,8820,sf25_pale_champion
+Nightfall,Venom Wyvern,Air,Acid skirmisher,Royal Haunt,T2,2090,828,sf25_venom_wyvern
+Nightfall,Thornbat,Air,Interceptor,Royal Haunt,T2,1240,490,sf25_thornbat
+Nightfall,Gloom Skiff,Air,Siege balloon,Royal Haunt,T2,2560,1440,sf25_gloomskiff
+Nightfall,Marrow Dragon,Air,Soul fire,Royal Haunt,T3,5620,2410,sf25_marrow_dragon
+Nightfall,Dirgewing,Air,Duelist,Royal Haunt,T3,3690,1620,sf25_dirgewing
+Sunforge,Dawn Shipwright,Sea,Builder & repair,Sunforge Harbor,T1,490,440,sf25_wright
+Sunforge,Kestrel Cutter,Sea,Scout ship,Sunforge Harbor,T1,570,415,sf25_kestrel
+Sunforge,Whaleguard,Sea,Harpoon ship,Sunforge Harbor,T1,945,753,sf25_whaler
+Sunforge,Solar Trireme,Sea,Armoured ram,Sunforge Harbor,T2,1290,1550,sf25_sunram
+Sunforge,Glassfin Ray,Diver,Submerged hunter,Sunforge Harbor,T2,1660,845,sf25_manta
+Sunforge,Flarewake,Sea,Picket boat,Sunforge Harbor,T2,1290,770,sf25_flarewake
+Sunforge,Spearfin,Sea,Depth hunter,Sunforge Harbor,T2,2240,1320,sf25_spearfin
+Sunforge,Siege Carrack,Sea,Siege ship,Sunforge Harbor,T3,2770,1470,sf25_broadside
+Sunforge,Sun Leviathan,Sea,Sea monster,Sunforge Harbor,T3,4980,4670,sf25_titanfin
+Sunforge,Dawnspire,Sea,Naval titan,Sunforge Harbor,T3,11500,8900,sf25_dawnspire
+Sunforge,Goldsail,Sea,Bombard ship,Sunforge Harbor,T3,3190,2000,sf25_goldsail
+Nightfall,Wreck Dredger,Sea,Builder & repair,Drowned Shipyard,T1,490,440,sf25_dredger
+Nightfall,Shrike Skiff,Sea,Scout ship,Drowned Shipyard,T1,570,398,sf25_shrike
+Nightfall,Chain Angler,Sea,Harpoon ship,Drowned Shipyard,T1,945,721,sf25_angler
+Nightfall,Bone Ram,Sea,Armoured ram,Drowned Shipyard,T2,1290,1485,sf25_boneprow
+Nightfall,Stingwraith,Diver,Submerged hunter,Drowned Shipyard,T2,1660,810,sf25_sting
+Nightfall,Ribcutter,Sea,Picket boat,Drowned Shipyard,T2,1290,790,sf25_ribcutter
+Nightfall,Voidsting,Diver,Submerged hunter,Drowned Shipyard,T2,2240,1400,sf25_voidsting
+Nightfall,Grave Barge,Sea,Siege ship,Drowned Shipyard,T3,2770,1408,sf25_gravebarge
+Nightfall,Abyss Kraken,Sea,Sea monster,Drowned Shipyard,T3,4980,4474,sf25_kraken
+Nightfall,Gravetide,Sea,Naval titan,Drowned Shipyard,T3,11500,9450,sf25_gravetide
+Nightfall,Sable Ark,Sea,Siege barque,Drowned Shipyard,T3,3190,2120,sf25_sableark

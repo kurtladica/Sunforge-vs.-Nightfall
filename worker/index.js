@@ -12,7 +12,7 @@ const pages = new Map([['/', '/index.html'],['/index.html','/index.html'],
   ['/units','/units/index.html'],['/units/','/units/index.html'],['/units/index.html','/units/index.html']])
 const policy = [
   "default-src 'none'", "script-src 'self'", "style-src 'self'", "img-src 'self' blob:",
-  "font-src 'self'", "connect-src 'self'", "base-uri 'none'", "form-action 'self'",
+  "font-src 'self'", "media-src blob:", "connect-src 'self'", "base-uri 'none'", "form-action 'self'",
   "frame-ancestors 'self' https://chatgpt.com https://*.chatgpt.com"
 ].join('; ')
 const secureHeaders = {

@@ -25,7 +25,7 @@ export async function check(password,config,out){
   assert.equal((await send('/',{},{})).status,503)
   const blockFiles=readdirSync('archive/stash').filter(n=>n.endsWith('.bin'))
   const sample='/stash/'+blockFiles[0]
-  for(const path of ['/roster.json','/session','/units/book.js','/app.js','/stash/3.6.json','/stash/3.9.1.json','/portraits/crownfire.png',sample]){
+  for(const path of ['/roster.json','/session','/units/book.js','/app.js','/stash/3.6.json','/stash/3.9.1.json','/stash/4.3.json','/art/field.webp','/stash/media/tidewing-preview.json','/portraits/crownfire.png',sample]){
     assert.equal((await read(path)).status,401)
     assert.equal((await send(path,{method:'HEAD'})).status,401)
   }
@@ -40,7 +40,21 @@ export async function check(password,config,out){
   const field=ok.headers.get('set-cookie')
   for(const flag of ['HttpOnly','Secure','Partitioned','Max-Age=14400'])assert(field.includes(flag))
   const cookie=field.split(';')[0]
-  assert.match(await (await read('/',cookie)).text(),/id="brand-title"/)
+  const index=await (await read('/',cookie)).text()
+  assert.match(index,/id="brand-title"/)
+  assert.match(index,/media-src blob:/)
+  const entries=[...index.matchAll(/data-faction="([^"]+)" data-kind="([^"]+)"/g)]
+  const troops=entries.filter(([,side,kind])=>!['Bosses','Buildings','Forms'].includes(kind))
+  for(const side of ['Sunforge','Nightfall'])assert.equal(troops.filter(row=>row[1]===side).length,56)
+  for(const [kind,count] of [['Bosses',6],['Forms',4],['Buildings',26]]) {
+    assert.equal(entries.filter(row=>row[2]===kind).length,count)
+  }
+  const previews=[...index.matchAll(/<img src="(\/art\/maps\/[^"]+\.webp)"/g)].map(row=>row[1])
+  assert.equal(new Set(previews).size,6)
+  for(const asset of [...previews,'/art/field.webp']) {
+    assert.equal((await read(asset)).status,401)
+    assert.equal((await read(asset,cookie)).headers.get('content-type'),'image/webp')
+  }
   assert.match(await (await read('/units/',cookie)).text(),/id="sprite"/)
   assert.equal((await send('/session',{headers:{cookie,'oai-authenticated-user-id':'different'}})).status,401)
   assert.equal((await read('/session',cookie)).status,200)
@@ -78,7 +92,10 @@ export async function check(password,config,out){
       assert.equal(createHash('sha256').update(bytes).digest('hex'),pack.m.sha256)
     }
   }
-  assert(releases.length>=21)
+  for(const id of ['4.0','4.1','4.2','4.3'])assert(releases.some(row=>row.id===id))
+  const movie=await assemble('tidewing-preview',10792776,new AbortController().signal,()=>{})
+  assert.equal(createHash('sha256').update(movie.data).digest('hex'),movie.m.sha256)
+  console.log('Verified Tidewing preview, field guide, six maps and all four 4.x releases.')
   const book=await (await privateFetch('/roster.json')).json()
   assert.equal(book.roster.length,95)
   for(const row of book.roster){

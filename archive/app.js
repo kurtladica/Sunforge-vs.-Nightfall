@@ -7,6 +7,7 @@ const mb=bytes=>(bytes/1000000).toFixed(1)+' MB';
 const dialog=$('panel'), panel=$('panelbody'), query=$('query'), series=$('series');
 let expanded=false, activeRequest, currentFile, currentPack, focusFrom=null;
 function illustration(index){
+  if(releases[index]?.id==='4.3')return '<div class="art tidewing" aria-hidden="true"></div>';
   // The two sprite sheets cover the original 18 releases, newest first.
   const i=index-(releases.length-18);
   if(i<0)return '<div aria-hidden="true" class="art hunt"></div>';
@@ -57,7 +58,7 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('nav').classLis
 function mark(){
   const top=$('topbar').getBoundingClientRect().height+90;
   const end=window.innerHeight+scrollY>=document.documentElement.scrollHeight-5;
-  const current=$('install').getBoundingClientRect().top<top||end?'install':$('versions').getBoundingClientRect().top<top?'versions':'home';
+  const current=$('install').getBoundingClientRect().top<top||end?'install':$('maps').getBoundingClientRect().top<top?'':$('roster').getBoundingClientRect().top<top?'roster':$('versions').getBoundingClientRect().top<top?'versions':'home';
   $$('#nav a').forEach(el=>{
     const match=el.hash==='#'+current;
     el.classList.toggle('active',match);
@@ -68,7 +69,45 @@ window.addEventListener('scroll',mark,{passive:true});
 function discardFile(){
   if(currentFile){const last=currentFile;currentFile=null;setTimeout(()=>URL.revokeObjectURL(last),30000)}
 }
+let previewRequest=null, previewUrl=null;
+function clearPreview(){
+  previewRequest?.abort();previewRequest=null;
+  const movie=$('tide-film');
+  if(movie){movie.pause();movie.removeAttribute('src');movie.load()}
+  if(previewUrl) URL.revokeObjectURL(previewUrl);
+  previewUrl=null;
+}
+function addPreview(){
+  const cover=panel.querySelector('.cover');
+  const movie=document.createElement('video');
+  movie.id='tide-film';movie.controls=true;movie.playsInline=true;
+  movie.setAttribute('aria-label','Tidewing animation comparison with v4.2, with battle sound effects');
+  movie.hidden=true;cover.after(movie);
+  const play=document.createElement('button');
+  play.className='tide-play';play.type='button';
+  play.textContent='▶  Watch preview  ·  0:30';
+  play.title='Load the 10.8 MB comparison video';
+  cover.append(play);
+  play.onclick=async()=>{
+    if(previewRequest)return;
+    const req=new AbortController();previewRequest=req;play.disabled=true;
+    play.textContent='Loading preview…';
+    try{
+      const {data}=await assemble('tidewing-preview',10792776,req.signal,v=>{
+        if(!req.signal.aborted)play.textContent='Loading preview  '+Math.floor(v*100)+'%';
+      });
+      if(req.signal.aborted)return;
+      previewUrl=URL.createObjectURL(new Blob([data],{type:'video/mp4'}));
+      movie.src=previewUrl;movie.hidden=false;cover.hidden=true;
+      movie.focus({preventScroll:true});dialog.scrollTop=0;
+      movie.play().catch(()=>{ /* Native controls remain available. */ });
+    }catch(err){
+      if(!req.signal.aborted){play.textContent='Retry preview';play.disabled=false}
+    }finally{if(previewRequest===req)previewRequest=null}
+  };
+}
 function cancel(){
+  clearPreview();
   if(activeRequest)activeRequest.abort();
   activeRequest=null;discardFile();currentPack=null;
 }
@@ -113,6 +152,7 @@ function download(r){
     '<p class="help" id="helpline"></p><button class="btn primary gold" id="take"></button><progress id="progress" hidden max="100" aria-label="Download progress"></progress>'+
     '<div id="status" role="status" aria-live="polite" class="fetchStatus" hidden></div><a id="saveagain" class="btn primary gold" hidden>Save file again</a>'+
     '<div class="under"><a href="#install">View install guide</a></div></div>';
+  if(r.id==='4.3')addPreview();
   let asZip=false;
   const opts=$$('.option'), take=$('take'), save=$('saveagain'),status=$('status'),progress=$('progress');
   function choose(zip){
@@ -188,3 +228,39 @@ document.addEventListener('click',ev=>{
 });
 window.addEventListener('popstate',route);
 drawArchive();route();
+
+// Keep the current field guide independent of the v3.6 animation viewer.
+const rosterCards = $$('#roster-cards li').map(node => ({
+  node, text: Array.from(node.querySelectorAll("small,h3,p,b"), el => el.textContent).join(" ").toLowerCase(), ...node.dataset
+}));
+const unitQuery = $('roster-query'), army = $('army-filter'), kind = $('kind-filter');
+const moreUnits = $('expand-roster');
+let showRoster = false;
+function filterRoster() {
+  const words = unitQuery.value.toLowerCase().trim().split(/\s+/);
+  let count = 0;
+  for (const card of rosterCards) {
+    const recruits = !['Buildings','Forms','Bosses'].includes(card.kind);
+    const match = (!army.value || card.faction === army.value)
+      && (!kind.value || (kind.value === 'recruits' ? recruits : card.kind === kind.value))
+      && words.every(word => card.text.includes(word));
+    if (match) count++;
+    card.node.hidden = !match || (!showRoster && count > 12);
+  }
+  $('found').textContent = count ? ('Showing ' + (showRoster ? count : Math.min(count,12)) + ' of ' + count + (count === 1 ? ' entry' : ' entries')) : 'No matches. Try a different unit or clear the filters.';
+  moreUnits.hidden = count <= 12;
+  moreUnits.textContent = showRoster ? 'Show fewer' : 'Show all ' + count + ' entries';
+  moreUnits.setAttribute('aria-expanded', String(showRoster));
+}
+function refreshRoster() {showRoster=false; filterRoster()}
+unitQuery.addEventListener('input',refreshRoster);
+army.addEventListener('change',refreshRoster);
+kind.addEventListener('change',refreshRoster);
+$('clear-roster').onclick=()=>{unitQuery.value=army.value=kind.value='';refreshRoster();unitQuery.focus()};
+moreUnits.onclick=()=>{
+  showRoster=!showRoster;
+  filterRoster();
+  if(!showRoster)$('roster').scrollIntoView();
+  else $$('#roster-cards li:not([hidden])')[12]?.scrollIntoView({block:'nearest'});
+};
+filterRoster();
