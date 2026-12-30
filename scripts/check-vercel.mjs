@@ -1,9 +1,10 @@
 import {strict as assert} from 'node:assert'
 import {createHash,randomBytes} from 'node:crypto'
 import {readFileSync,readdirSync} from 'node:fs'
-import {releases} from '../archive/releases.js'
+import {releases} from '../site/releases.js'
 import {access} from './vercel-auth.mjs'
-import {assemble,packaged} from '../archive/downloads.js'
+import {releaseLinks} from '../site/release-files.js'
+import {loadPreview} from '../site/downloads.js'
 import './vercel-build.mjs'
 
 const origin='https://testing.example'
@@ -71,19 +72,13 @@ globalThis.fetch=async url=>{
   assert.equal(response.headers.get('cache-control'),'private, no-store')
   return response
 }
-const pack=await assemble('3.6',66732880,new AbortController().signal,()=>{})
-assert.equal(createHash('sha256').update(pack.data).digest('hex'),'0bd1fdeba04b90cb66aecae91202811f881dee28211574189b75cc64e8e0deeb')
-const latest=await assemble('3.9.1',66386304,new AbortController().signal,()=>{})
-for(const [zip,ext,hash] of [
-  [false,'rwmod','9ae039cbb8380067619ec738a5f17bfe066797ad441197bf5de5b082193c73be'],
-  [true,'zip','849c9295516f7d56e4776257d121414ad81b2197c38a64636095d42bac92cc7e']
-]){
-  const {name,blob}=packaged(latest,zip)
-  assert.equal(name,'Sunforge-Nightfall-v3.9.1.'+ext)
-  assert.equal(createHash('sha256').update(new Uint8Array(await blob.arrayBuffer())).digest('hex'),hash)
-}
+assert(releaseLinks('3.6').mod.endsWith('/v3.6/Sunforge-Nightfall-v3.6.rwmod'))
+assert(releaseLinks('3.9.1').zip.endsWith('/v3.9.1/Sunforge-Nightfall-v3.9.1.zip'))
+assert.equal((await GET('/stash/3.6.json',cookie)).status,404)
+const preview=await loadPreview(new AbortController().signal,()=>{})
+assert.equal(createHash('sha256').update(preview.data).digest('hex'),preview.m.sha256)
 const bye=await send(app,'/lock',{method:'POST',headers:{origin,cookie}})
 assert.match(bye.headers.get('set-cookie'),/Max-Age=0/)
 process.env.ADMIN_PASSWORD=randomBytes(24).toString('hex')
 assert.equal((await send(await start('rotated'),'/session',{headers:{cookie}})).status,401)
-console.log('Vercel handler verified. Protected routes, forms, independent instances, expiry, rotation, and v3.6 download and exact v3.9.1 downloads passed.')
+console.log('Vercel handler verified. Protected routes, forms, independent instances, expiry, rotation, release links and preview passed.')

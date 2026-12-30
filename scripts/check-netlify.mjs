@@ -1,8 +1,9 @@
 import {strict as assert} from 'node:assert'
 import {randomBytes, createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
-import {assemble,packaged} from '../archive/downloads.js'
-import {battleground,releases} from '../archive/releases.js'
+import {releaseLinks} from '../site/release-files.js'
+import {loadPreview} from '../site/downloads.js'
+import {battleground,releases} from '../site/releases.js'
 import './vercel-build.mjs'
 
 const host='https://deploy.example'
@@ -12,7 +13,7 @@ const gateway=(await import('../netlify/functions/archive.mjs?gateway')).default
 for (const path of ['/','/units','/units/','/units/index.html','/index.html']){
   const r=await run(gateway,path)
   assert.equal(r.status,200)
-  assert.match(await r.text(),/Open (encyclopedia|private archive)/)
+  assert.match(await r.text(),/Open (encyclopedia|private site)/)
 }
 assert.equal((await run(gateway,'/gate.css')).status,200)
 assert.equal((await run(gateway,'/stash/3.9.1.json')).status,401)
@@ -46,9 +47,10 @@ assert(homepage.includes('#download/eclipse-strait'))
 assert.match(await (await get('/units/')).text(),/id="sprite"/)
 for(const p of ['/session','/units/book.js','/art/eclipse-strait.png','/app.css','/updates.js'])assert.equal((await get(p)).status,200,p)
 for(const p of ['/config.json','/dist/server/config.json','/.env','/archive/index.html','/netlify.toml','/not-a-route'])assert.equal((await get(p)).status,404,p)
-for (const r of [battleground,releases[0]]){
-  const file=await assemble(r.id,r.bytes,new AbortController().signal,()=>{})
-  assert.equal(createHash('sha256').update(file.data).digest('hex'),file.m.sha256)
-  assert(packaged(file,true).name.endsWith('.zip'))
-}
+assert.equal((await get('/release-files.js')).status,200)
+assert.equal((await get('/stash/4.3.json')).status,404)
+assert(releaseLinks(battleground.id).mod.endsWith('/v3.9.1/Eclipse-Strait.rwmod'))
+assert(releaseLinks(releases[0].id).mod.endsWith('/v4.3/Sunforge-Nightfall-v4.3.rwmod'))
+const preview=await loadPreview(new AbortController().signal,()=>{})
+assert.equal(createHash('sha256').update(preview.data).digest('hex'),preview.m.sha256)
 console.log('Netlify gateway, login, URLs, private files, latest release and map verified.')

@@ -4,7 +4,7 @@ import { gunzipSync } from 'node:zlib'
 import { compile } from './build.mjs'
 
 // The optional manual source ZIP ships gzip-compressed blocks to reduce upload size.
-const root = 'archive/stash/'
+const root = 'site/media/'
 for (const name of readdirSync(root)) {
   if (!/^[0-9a-f]{24}\.bin\.gz$/.test(name)) continue
   writeFileSync(root+name.slice(0,-3), gunzipSync(readFileSync(root+name),{maxOutputLength:4_194_304}))

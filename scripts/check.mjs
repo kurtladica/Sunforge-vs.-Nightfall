@@ -4,9 +4,10 @@ import {createHash,randomBytes} from 'node:crypto'
 import {compile} from './build.mjs'
 import {pathToFileURL} from 'node:url'
 import {openDatabase,secrets} from './local.mjs'
-import {assemble,packaged} from '../archive/downloads.js'
-import {privateFetch} from '../archive/private.js'
-import {releases,battleground} from '../archive/releases.js'
+import {releaseLinks} from '../site/release-files.js'
+import {loadPreview} from '../site/downloads.js'
+import {privateFetch} from '../site/private.js'
+import {releases,battleground} from '../site/releases.js'
 
 export async function check(password,config,out){
   const env={...config,DB:openDatabase()}
@@ -23,9 +24,9 @@ export async function check(password,config,out){
   assert.match(await home.text(),/Admin password/)
   assert.match(await (await read('/units/')).text(),/Admin password/)
   assert.equal((await send('/',{},{})).status,503)
-  const blockFiles=readdirSync('archive/stash').filter(n=>n.endsWith('.bin'))
-  const sample='/stash/'+blockFiles[0]
-  for(const path of ['/roster.json','/session','/units/book.js','/app.js','/stash/3.6.json','/stash/3.9.1.json','/stash/4.3.json','/art/field.webp','/stash/media/tidewing-preview.json','/portraits/crownfire.png',sample]){
+  const blockFiles=readdirSync('site/media').filter(n=>n.endsWith('.bin'))
+  const sample='/media/'+blockFiles[0]
+  for(const path of ['/roster.json','/session','/units/book.js','/app.js','/stash/3.6.json','/stash/3.9.1.json','/stash/4.3.json','/art/field.webp','/media/tidewing-preview.json','/portraits/crownfire.png',sample]){
     assert.equal((await read(path)).status,401)
     assert.equal((await send(path,{method:'HEAD'})).status,401)
   }
@@ -77,23 +78,33 @@ export async function check(password,config,out){
     return r
   }
   for(const file of blockFiles){
-    const response=await privateFetch('/stash/'+file)
-    assert(Buffer.from(await response.arrayBuffer()).equals(readFileSync('archive/stash/'+file)))
+    const response=await privateFetch('/media/'+file)
+    assert(Buffer.from(await response.arrayBuffer()).equals(readFileSync('site/media/'+file)))
   }
   console.log('Sign-in, direct links, account binding, cooldown, cookies and encrypted blocks verified.')
   const catalog=[battleground,...releases]
-  assert.deepEqual(catalog.map(x=>x.id+'.json').sort(),readdirSync('archive/stash').filter(p=>p.endsWith('.json')).sort())
+  assert.equal(releases.length,25)
+  const paths=new Set()
+  const page=await (await read('/release-files.js',cookie)).text()
+  assert.equal(page,readFileSync('site/release-files.js','utf8'))
+  const homeScript=await (await read('/app.js',cookie)).text()
+  assert.match(homeScript,/take.href=zip\?links.zip:links.mod/)
+  assert.match(index,/GitHub Releases/)
+  assert.throws(()=>releaseLinks('../'),/Unknown/)
   for(const release of catalog){
-    const pack=await assemble(release.id,release.bytes,new AbortController().signal,()=>{})
-    for(const zip of [false,true]){
-      const {blob}=packaged(pack,zip)
-      const offset=zip?Buffer.from(pack.m.zip[0],'base64').length:0
-      const bytes=Buffer.from(await blob.slice(offset,offset+release.bytes).arrayBuffer())
-      assert.equal(createHash('sha256').update(bytes).digest('hex'),pack.m.sha256)
-    }
+    const {mod,zip,page}=releaseLinks(release.id)
+    const tag=release.id==='original'?'original':release.id==='eclipse-strait'?'v3.9.1':'v'+release.id
+    const prefix='https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/'
+    assert.equal(page,prefix+'tag/'+tag)
+    assert(mod.startsWith(prefix+'download/'+tag+'/'))
+    assert(mod.endsWith('.rwmod'))
+    assert.equal(zip,mod.replace(/\.rwmod$/,'.zip'))
+    paths.add(mod);paths.add(zip)
+    assert.equal((await read('/stash/'+release.id+'.json',cookie)).status,404)
   }
-  for(const id of ['4.0','4.1','4.2','4.3'])assert(releases.some(row=>row.id===id))
-  const movie=await assemble('tidewing-preview',10792776,new AbortController().signal,()=>{})
+  assert.equal(paths.size,52)
+  assert(index.includes('/releases/download/v4.3/Shattered-Crowns-Maps.rwmod'))
+  const movie=await loadPreview(new AbortController().signal,()=>{})
   assert.equal(createHash('sha256').update(movie.data).digest('hex'),movie.m.sha256)
   console.log('Verified Tidewing preview, field guide, six maps and all four 4.x releases.')
   const book=await (await privateFetch('/roster.json')).json()

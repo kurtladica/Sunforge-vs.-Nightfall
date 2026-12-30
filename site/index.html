@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'self'; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="same-origin">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b10">
+  <title>Sunforge vs Nightfall · Rusted Warfare Mod</title>
+  <meta name="description" content="Choose a faction, hunt roaming bosses and command land, sea and air units in Sunforge vs Nightfall. Find every release and install the mod for Rusted Warfare.">
+  <link rel="icon" href="art/sigil.svg">
+  <link rel="preload" href="fonts/crown.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="art/duel.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="/session.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+  <symbol id="swords" viewBox="0 0 24 24"><path d="M3 3l4 1 12 13-2 2L4 7zM14 20l6-6m-2 4 3.5 3.5M10 7 4 14m10-5 4-5 3-1-1 4-4.5 5M9 15l-3 4-2-2 3-4m3 7-6-6m2 4-3.5 3.5"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="7.2"/><path d="m16.1 16.1 5 5"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h9m4 0h5"/><circle cx="9" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+  <symbol id="mobile" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="2.5"/><path d="M11 18.7h2"/></symbol>
+  <symbol id="pc" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-4 0h8"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8m-8 4h5"/></symbol>
+  <symbol id="zip" viewBox="0 0 24 24"><path d="M2 4h20v4H2zM4 8v12h16V8M10 12h4"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+</svg>
+<a class="skip" href="#versions">Skip to versions</a>
+<header id="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="Sunforge vs Nightfall home"><img src="art/sigil.svg" alt="" width="48" height="48"><span>Sunforge <b>vs</b> Nightfall</span></a>
+    <nav aria-label="Main" id="nav">
+      <a class="active" href="#home">Home</a>
+      <a href="#roster">Units</a>
+      <a href="#versions">Versions</a>
+      <a href="#install">Install guide</a>
+      <a href="#credits">Credits</a>
+      <form class="lock-form" action="/lock" method="post">
+        <button type="submit" title="Lock site" aria-label="Lock site"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span>Lock</span></button>
+      </form>
+    </nav>
+    <a class="btn topdownload" href="#download/4.3"><svg class="i"><use href="#download"/></svg>Download</a>
+    <button id="menubtn" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><svg class="i"><use href="#menu"/></svg></button>
+  </div>
+</header>
+<main>
+  <section id="home" aria-labelledby="brand-title">
+    <div class="backdrop"></div>
+    <div class="wrap hero">
+      <div class="pitch">
+        <p class="kicker"><svg class="i"><use href="#swords"/></svg>Rusted Warfare Mod</p>
+        <h1 id="brand-title" aria-label="Sunforge vs Nightfall">
+          <span class="sun">Sunforge</span>
+          <span class="versus"><i></i>vs<i></i></span>
+          <span class="night">Nightfall</span>
+        </h1>
+        <p class="intro">Command the golden legions of Sunforge or raise the undead armies of Nightfall in this 2.5D fantasy strategy mod.</p>
+        <div class="herobuttons">
+          <a class="btn gold" href="#download/4.3"><svg class="i"><use href="#download"/></svg>Download v4.3</a>
+          <a class="btn ghost" href="#roster"><svg class="i"><use href="#book"/></svg>Unit guide</a>
+        </div>
+        <p class="req">Tidewing <span></span> 71.0 MB <span></span> <a href="#versions">All versions</a> <span></span> <a href="#maps">Maps</a></p>
+      </div>
+    </div>
+  </section>
+  <section id="versions" class="wrap block" aria-labelledby="archive-title">
+    <div class="sectionrow">
+      <div class="title-and-count"><h2 id="archive-title">GitHub Releases</h2><span class="count" aria-live="polite" aria-atomic="true">25 releases</span></div>
+      <div class="filters">
+        <label class="search"><svg class="i"><use href="#search"/></svg><input id="query" placeholder="Search versions" type="search" autocomplete="off" aria-label="Search by release name, version or feature" maxlength="80"></label>
+        <label class="select"><svg class="i"><use href="#tune"/></svg><select id="series" aria-label="Filter by series"><option value="">All versions</option><option value="4">Version 4.x</option><option value="3">Version 3.x</option><option value="2">Version 2.x</option><option value="o">Original</option></select><svg class="i chev"><use href="#chev"/></svg></label>
+      </div>
+    </div>
+    <div id="results"></div>
+    <p id="empty" hidden>No matching releases. <button id="reset">Clear filters</button></p>
+    <button class="more btn ghost" id="more" hidden><span>Show all 25 releases</span><svg class="i"><use href="#chev"/></svg></button>
+    <noscript>Enable JavaScript to browse the releases and download files.</noscript>
+  </section>
+  <section class="wrap field" id="roster" aria-labelledby="guide-title">
+    <p class="kicker">Tidewing · v4.3</p>
+    <h2 id="guide-title">Unit guide</h2>
+    <p>112 recruits · 4 summons and stances · 6 bosses · 26 buildings</p>
+    <p>Check the first tier that trains each unit, its credit cost and base HP. <a href="/units">View v3.6 animations</a></p>
+    <div class="field-tools">
+      <label class="search"><svg class="i" aria-hidden="true"><use href="#search"/></svg><input type="search" id="roster-query" placeholder="Find a unit, role or building" aria-label="Find a unit, role or building" maxlength="80" autocomplete="off"></label>
+      <select id="army-filter" aria-label="Faction"><option value="">All factions</option><option>Sunforge</option><option>Nightfall</option><option>Wild Hunt</option></select>
+      <select id="kind-filter" aria-label="Unit category"><option value="">All categories</option><option value="recruits">All recruits</option><option>Land</option><option>Air</option><option>Sea</option><option value="Diver">Divers</option><option>Amphibious</option><option value="Forms">Summons and stances</option><option>Bosses</option><option>Buildings</option></select>
+      <button id="clear-roster" type="button">Reset</button>
+    </div>
+    <p id="found" role="status">148 entries</p>
+    <ul id="roster-cards">
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx0 cy0"></i><div><small>Sunforge · Land</small><h3>Ironpick</h3><p>Miner &amp; builder</p><p>Sunforge Hall · T1</p><b>220 cr · 155 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx1 cy0"></i><div><small>Sunforge · Land</small><h3>Sunblade</h3><p>Swordsman</p><p>Sunforge Hall · T1</p><b>220 cr · 195 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx2 cy0"></i><div><small>Sunforge · Land</small><h3>Reedbow</h3><p>Archer</p><p>Sunforge Hall · T1</p><b>360 cr · 135 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx3 cy0"></i><div><small>Sunforge · Land</small><h3>Gateward</h3><p>Spear guard</p><p>Sunforge Hall · T1</p><b>650 cr · 670 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx4 cy0"></i><div><small>Sunforge · Land</small><h3>Lifebloom</h3><p>Healer</p><p>Sunforge Hall · T1</p><b>850 cr · 310 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx5 cy0"></i><div><small>Sunforge · Land</small><h3>Fusehand</h3><p>Grenadier</p><p>Sunforge Hall · T1</p><b>720 cr · 205 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx6 cy0"></i><div><small>Nightfall · Land</small><h3>Gravedigger</h3><p>Miner &amp; builder</p><p>Nightfall Crypt · T1</p><b>220 cr · 155 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx7 cy0"></i><div><small>Nightfall · Land</small><h3>Hollow</h3><p>Revenant</p><p>Nightfall Crypt · T1</p><b>200 cr · 170 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx8 cy0"></i><div><small>Nightfall · Land</small><h3>Rattlebow</h3><p>Bone archer</p><p>Nightfall Crypt · T1</p><b>350 cr · 122 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx9 cy0"></i><div><small>Nightfall · Land</small><h3>Coffinguard</h3><p>Shield bearer</p><p>Nightfall Crypt · T1</p><b>645 cr · 739 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx10 cy0"></i><div><small>Nightfall · Land</small><h3>Marrowmend</h3><p>Bone healer</p><p>Nightfall Crypt · T1</p><b>850 cr · 310 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx11 cy0"></i><div><small>Nightfall · Land</small><h3>Blight</h3><p>Spitter</p><p>Nightfall Crypt · T1</p><b>540 cr · 255 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx0 cy1"></i><div><small>Sunforge · Land</small><h3>Axeward</h3><p>Armour breaker</p><p>Sunforge Forge · T1</p><b>610 cr · 470 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx1 cy1"></i><div><small>Sunforge · Land</small><h3>Boltrunner</h3><p>Crossbow</p><p>Sunforge Forge · T1</p><b>690 cr · 194 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx2 cy1"></i><div><small>Sunforge · Land</small><h3>Twinfang</h3><p>Skirmisher</p><p>Sunforge Forge · T1</p><b>525 cr · 248 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx3 cy1"></i><div><small>Sunforge · Land</small><h3>Dawnfist</h3><p>Brawler</p><p>Sunforge Forge · T1</p><b>820 cr · 500 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Amphibious"><i aria-hidden="true" class="unit-stamp cx4 cy1"></i><div><small>Sunforge · Amphibious</small><h3>Tidewalker</h3><p>Trident guard</p><p>Sunforge Forge · T1</p><b>760 cr · 535 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx5 cy1"></i><div><small>Sunforge · Land</small><h3>Dunebreaker</h3><p>Siege mace</p><p>Sunforge Forge · T1</p><b>1,590 cr · 1,110 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx6 cy1"></i><div><small>Sunforge · Land</small><h3>Watchfire</h3><p>Mortar</p><p>Sunforge Forge · T1</p><b>1,780 cr · 297 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx7 cy1"></i><div><small>Sunforge · Land</small><h3>Bronze Spearman</h3><p>Spear infantry</p><p>Sunforge Forge · T1</p><b>220 cr · 195 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx8 cy1"></i><div><small>Sunforge · Land</small><h3>Royal Hoplite</h3><p>Shield guard</p><p>Sunforge Forge · T1</p><b>650 cr · 670 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx9 cy1"></i><div><small>Sunforge · Land</small><h3>Sand Charioteer</h3><p>Chariot lancer</p><p>Sunforge Forge · T1</p><b>610 cr · 470 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx10 cy1"></i><div><small>Sunforge · Land</small><h3>Temple Archer</h3><p>Recurve archer</p><p>Sunforge Forge · T1</p><b>360 cr · 135 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx11 cy1"></i><div><small>Sunforge · Land</small><h3>Lion Standard</h3><p>Summoner</p><p>Sunforge Forge · T1</p><b>1,700 cr · 420 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx0 cy2"></i><div><small>Sunforge · Land</small><h3>Royal Duelist</h3><p>Twin blades</p><p>Sunforge Forge · T1</p><b>220 cr · 195 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx1 cy2"></i><div><small>Sunforge · Land</small><h3>Shield Captain</h3><p>Kite shield</p><p>Sunforge Forge · T1</p><b>650 cr · 670 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx2 cy2"></i><div><small>Sunforge · Land</small><h3>Desert Slinger</h3><p>Stone sling</p><p>Sunforge Forge · T1</p><b>360 cr · 135 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx3 cy2"></i><div><small>Sunforge · Land</small><h3>Oathbound Ifrit</h3><p>Fire brawler</p><p>Sunforge Forge · T2</p><b>1,660 cr · 1,350 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx4 cy2"></i><div><small>Sunforge · Land</small><h3>Heliarch</h3><p>Shield lancer</p><p>Sunforge Forge · T2</p><b>1,020 cr · 965 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx5 cy2"></i><div><small>Sunforge · Land</small><h3>Prism Sage</h3><p>Prism caster</p><p>Sunforge Forge · T2</p><b>1,540 cr · 386 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx6 cy2"></i><div><small>Sunforge · Land</small><h3>Solbrand</h3><p>Siege knight</p><p>Sunforge Forge · T3</p><b>4,460 cr · 3,650 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx7 cy2"></i><div><small>Sunforge · Land</small><h3>Sunshot</h3><p>Siege gauntlets</p><p>Sunforge Forge · T3</p><b>2,410 cr · 1,380 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx8 cy2"></i><div><small>Nightfall · Land</small><h3>Hookjaw</h3><p>Hunter</p><p>Spore Pit · T1</p><b>495 cr · 331 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx9 cy2"></i><div><small>Nightfall · Land</small><h3>Cleaver</h3><p>Butcher</p><p>Spore Pit · T1</p><b>720 cr · 515 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx10 cy2"></i><div><small>Nightfall · Land</small><h3>Widow</h3><p>Reaper</p><p>Spore Pit · T1</p><b>620 cr · 231 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx11 cy2"></i><div><small>Nightfall · Land</small><h3>Bloat</h3><p>Spore carrier</p><p>Spore Pit · T1</p><b>770 cr · 467 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Amphibious"><i aria-hidden="true" class="unit-stamp cx0 cy3"></i><div><small>Nightfall · Amphibious</small><h3>Bogfiend</h3><p>Trident guard</p><p>Spore Pit · T1</p><b>730 cr · 501 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx1 cy3"></i><div><small>Nightfall · Land</small><h3>Skullthrower</h3><p>Bone mortar</p><p>Spore Pit · T1</p><b>1,740 cr · 292 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx2 cy3"></i><div><small>Nightfall · Land</small><h3>Wormwood</h3><p>Thorn caster</p><p>Spore Pit · T1</p><b>1,170 cr · 353 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx3 cy3"></i><div><small>Nightfall · Land</small><h3>Bone Spearman</h3><p>Builder &amp; spearman</p><p>Spore Pit · T1</p><b>220 cr · 155 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx4 cy3"></i><div><small>Nightfall · Land</small><h3>Crypt Hoplite</h3><p>Shield guard</p><p>Spore Pit · T1</p><b>645 cr · 739 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx5 cy3"></i><div><small>Nightfall · Land</small><h3>Rotted Charioteer</h3><p>Chariot lancer</p><p>Spore Pit · T1</p><b>495 cr · 331 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx6 cy3"></i><div><small>Nightfall · Land</small><h3>Grave Archer</h3><p>Barbed bow</p><p>Spore Pit · T1</p><b>350 cr · 122 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx7 cy3"></i><div><small>Nightfall · Land</small><h3>Banner Wraith</h3><p>Summoner</p><p>Spore Pit · T1</p><b>1,690 cr · 445 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx8 cy3"></i><div><small>Nightfall · Land</small><h3>Bone Duelist</h3><p>Hooked blades</p><p>Spore Pit · T1</p><b>720 cr · 515 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx9 cy3"></i><div><small>Nightfall · Land</small><h3>Spine Captain</h3><p>Shield guard</p><p>Spore Pit · T1</p><b>645 cr · 739 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx10 cy3"></i><div><small>Nightfall · Land</small><h3>Plague Slinger</h3><p>Skull sling</p><p>Spore Pit · T1</p><b>1,740 cr · 292 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx11 cy3"></i><div><small>Nightfall · Land</small><h3>Rift Imp</h3><p>Witchfire caster</p><p>Spore Pit · T2</p><b>1,660 cr · 756 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx0 cy4"></i><div><small>Nightfall · Land</small><h3>Crypt Axe</h3><p>Axe guard</p><p>Spore Pit · T2</p><b>1,020 cr · 895 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx1 cy4"></i><div><small>Nightfall · Land</small><h3>Hex Seer</h3><p>Gravity caster</p><p>Spore Pit · T2</p><b>1,540 cr · 420 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx2 cy4"></i><div><small>Nightfall · Land</small><h3>Rift Reaver</h3><p>Scythe demon</p><p>Spore Pit · T3</p><b>4,460 cr · 3,210 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx3 cy4"></i><div><small>Nightfall · Land</small><h3>Rendfist</h3><p>Siege claws</p><p>Spore Pit · T3</p><b>2,410 cr · 1,790 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Air"><i aria-hidden="true" class="unit-stamp cx4 cy4"></i><div><small>Sunforge · Air</small><h3>Windrider</h3><p>Lancer</p><p>Dawn Spire · T1</p><b>990 cr · 384 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Air"><i aria-hidden="true" class="unit-stamp cx5 cy4"></i><div><small>Sunforge · Air</small><h3>Skywarden</h3><p>Marksman</p><p>Dawn Spire · T1</p><b>2,580 cr · 990 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx6 cy4"></i><div><small>Sunforge · Land</small><h3>Stormrod</h3><p>Storm caster</p><p>Dawn Spire · T1</p><b>1,380 cr · 315 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx7 cy4"></i><div><small>Sunforge · Land</small><h3>Frostveil</h3><p>Crystal caster</p><p>Dawn Spire · T1</p><b>1,520 cr · 410 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx8 cy4"></i><div><small>Sunforge · Land</small><h3>Starweaver</h3><p>Summoner</p><p>Dawn Spire · T1</p><b>1,700 cr · 420 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx9 cy4"></i><div><small>Sunforge · Land</small><h3>Hammerkin</h3><p>Giant</p><p>Dawn Spire · T1</p><b>4,500 cr · 4,100 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx10 cy4"></i><div><small>Sunforge · Land</small><h3>Crownfall</h3><p>Titan</p><p>Dawn Spire · T1</p><b>11,500 cr · 9,200 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx11 cy4"></i><div><small>Sunforge · Land</small><h3>War Priest</h3><p>Healer</p><p>Dawn Spire · T1</p><b>850 cr · 310 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx0 cy5"></i><div><small>Sunforge · Land</small><h3>Golden Guard</h3><p>Shield guard</p><p>Dawn Spire · T1</p><b>645 cr · 739 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx1 cy5"></i><div><small>Sunforge · Land</small><h3>Ballista Crew</h3><p>Explosive bolts</p><p>Dawn Spire · T1</p><b>720 cr · 205 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx2 cy5"></i><div><small>Sunforge · Land</small><h3>Royal Scout</h3><p>Crossbow scout</p><p>Dawn Spire · T1</p><b>690 cr · 194 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx3 cy5"></i><div><small>Sunforge · Land</small><h3>Bronze Veteran</h3><p>Hammer giant</p><p>Dawn Spire · T1</p><b>4,500 cr · 4,100 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx4 cy5"></i><div><small>Sunforge · Land</small><h3>Temple Mage</h3><p>Summoner</p><p>Dawn Spire · T1</p><b>1,700 cr · 420 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx5 cy5"></i><div><small>Sunforge · Land</small><h3>Crown Champion</h3><p>Greatsword giant</p><p>Dawn Spire · T1</p><b>11,500 cr · 9,200 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Air"><i aria-hidden="true" class="unit-stamp cx6 cy5"></i><div><small>Sunforge · Air</small><h3>Gale Wyvern</h3><p>Wind lancer</p><p>Dawn Spire · T2</p><b>2,090 cr · 795 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Air"><i aria-hidden="true" class="unit-stamp cx7 cy5"></i><div><small>Sunforge · Air</small><h3>Firekite</h3><p>Interceptor</p><p>Dawn Spire · T2</p><b>1,240 cr · 535 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Air"><i aria-hidden="true" class="unit-stamp cx8 cy5"></i><div><small>Sunforge · Air</small><h3>Lantern Ship</h3><p>Heavy bomber</p><p>Dawn Spire · T2</p><b>2,560 cr · 1,330 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Air"><i aria-hidden="true" class="unit-stamp cx9 cy5"></i><div><small>Sunforge · Air</small><h3>Crownfire Dragon</h3><p>Fire breath</p><p>Dawn Spire · T3</p><b>5,620 cr · 2,660 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Air"><i aria-hidden="true" class="unit-stamp cx10 cy5"></i><div><small>Sunforge · Air</small><h3>High Seraph</h3><p>Halo guard</p><p>Dawn Spire · T3</p><b>3,690 cr · 1,730 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Air"><i aria-hidden="true" class="unit-stamp cx11 cy5"></i><div><small>Nightfall · Air</small><h3>Nightwing</h3><p>Raider</p><p>Royal Haunt · T1</p><b>1,050 cr · 410 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Air"><i aria-hidden="true" class="unit-stamp cx0 cy6"></i><div><small>Nightfall · Air</small><h3>Shrieker</h3><p>Caster</p><p>Royal Haunt · T1</p><b>1,490 cr · 514 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Air"><i aria-hidden="true" class="unit-stamp cx1 cy6"></i><div><small>Nightfall · Air</small><h3>Carrion</h3><p>Giant</p><p>Royal Haunt · T1</p><b>3,050 cr · 1,520 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx2 cy6"></i><div><small>Nightfall · Land</small><h3>Dreadknight</h3><p>Scythe guard</p><p>Royal Haunt · T1</p><b>1,980 cr · 1,510 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx3 cy6"></i><div><small>Nightfall · Land</small><h3>Gravecaller</h3><p>Summoner</p><p>Royal Haunt · T1</p><b>1,690 cr · 445 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx4 cy6"></i><div><small>Nightfall · Land</small><h3>Rotmaul</h3><p>Siege giant</p><p>Royal Haunt · T1</p><b>4,350 cr · 3,820 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx5 cy6"></i><div><small>Nightfall · Land</small><h3>Pale King</h3><p>Titan</p><p>Royal Haunt · T1</p><b>11,500 cr · 8,820 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx6 cy6"></i><div><small>Nightfall · Land</small><h3>Crypt Priest</h3><p>Healer</p><p>Royal Haunt · T1</p><b>850 cr · 310 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx7 cy6"></i><div><small>Nightfall · Land</small><h3>Ghoul Guard</h3><p>Shield guard</p><p>Royal Haunt · T1</p><b>1,980 cr · 1,510 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx8 cy6"></i><div><small>Nightfall · Land</small><h3>Bone Ballista</h3><p>Corrosive bolts</p><p>Royal Haunt · T1</p><b>770 cr · 467 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx9 cy6"></i><div><small>Nightfall · Land</small><h3>Grave Scout</h3><p>Claw scout</p><p>Royal Haunt · T1</p><b>620 cr · 231 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx10 cy6"></i><div><small>Nightfall · Land</small><h3>Rot Veteran</h3><p>Maul giant</p><p>Royal Haunt · T1</p><b>4,350 cr · 3,820 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx11 cy6"></i><div><small>Nightfall · Land</small><h3>Crypt Mage</h3><p>Summoner</p><p>Royal Haunt · T1</p><b>1,690 cr · 445 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Land"><i aria-hidden="true" class="unit-stamp cx0 cy7"></i><div><small>Nightfall · Land</small><h3>Pale Champion</h3><p>Twin blades</p><p>Royal Haunt · T1</p><b>11,500 cr · 8,820 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Air"><i aria-hidden="true" class="unit-stamp cx1 cy7"></i><div><small>Nightfall · Air</small><h3>Venom Wyvern</h3><p>Acid skirmisher</p><p>Royal Haunt · T2</p><b>2,090 cr · 828 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Air"><i aria-hidden="true" class="unit-stamp cx2 cy7"></i><div><small>Nightfall · Air</small><h3>Thornbat</h3><p>Interceptor</p><p>Royal Haunt · T2</p><b>1,240 cr · 490 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Air"><i aria-hidden="true" class="unit-stamp cx3 cy7"></i><div><small>Nightfall · Air</small><h3>Gloom Skiff</h3><p>Siege balloon</p><p>Royal Haunt · T2</p><b>2,560 cr · 1,440 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Air"><i aria-hidden="true" class="unit-stamp cx4 cy7"></i><div><small>Nightfall · Air</small><h3>Marrow Dragon</h3><p>Soul fire</p><p>Royal Haunt · T3</p><b>5,620 cr · 2,410 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Air"><i aria-hidden="true" class="unit-stamp cx5 cy7"></i><div><small>Nightfall · Air</small><h3>Dirgewing</h3><p>Duelist</p><p>Royal Haunt · T3</p><b>3,690 cr · 1,620 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Sea"><i aria-hidden="true" class="unit-stamp cx6 cy7"></i><div><small>Sunforge · Sea</small><h3>Dawn Shipwright</h3><p>Builder &amp; repair</p><p>Sunforge Harbor · T1</p><b>490 cr · 440 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Sea"><i aria-hidden="true" class="unit-stamp cx7 cy7"></i><div><small>Sunforge · Sea</small><h3>Kestrel Cutter</h3><p>Scout ship</p><p>Sunforge Harbor · T1</p><b>570 cr · 415 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Sea"><i aria-hidden="true" class="unit-stamp cx8 cy7"></i><div><small>Sunforge · Sea</small><h3>Whaleguard</h3><p>Harpoon ship</p><p>Sunforge Harbor · T1</p><b>945 cr · 753 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Sea"><i aria-hidden="true" class="unit-stamp cx9 cy7"></i><div><small>Sunforge · Sea</small><h3>Solar Trireme</h3><p>Armoured ram</p><p>Sunforge Harbor · T2</p><b>1,290 cr · 1,550 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Diver"><i aria-hidden="true" class="unit-stamp cx10 cy7"></i><div><small>Sunforge · Diver</small><h3>Glassfin Ray</h3><p>Submerged hunter</p><p>Sunforge Harbor · T2</p><b>1,660 cr · 845 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Sea"><i aria-hidden="true" class="unit-stamp cx11 cy7"></i><div><small>Sunforge · Sea</small><h3>Flarewake</h3><p>Picket boat</p><p>Sunforge Harbor · T2</p><b>1,290 cr · 770 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Sea"><i aria-hidden="true" class="unit-stamp cx0 cy8"></i><div><small>Sunforge · Sea</small><h3>Spearfin</h3><p>Depth hunter</p><p>Sunforge Harbor · T2</p><b>2,240 cr · 1,320 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Sea"><i aria-hidden="true" class="unit-stamp cx1 cy8"></i><div><small>Sunforge · Sea</small><h3>Siege Carrack</h3><p>Siege ship</p><p>Sunforge Harbor · T3</p><b>2,770 cr · 1,470 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Sea"><i aria-hidden="true" class="unit-stamp cx2 cy8"></i><div><small>Sunforge · Sea</small><h3>Sun Leviathan</h3><p>Sea monster</p><p>Sunforge Harbor · T3</p><b>4,980 cr · 4,670 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Sea"><i aria-hidden="true" class="unit-stamp cx3 cy8"></i><div><small>Sunforge · Sea</small><h3>Dawnspire</h3><p>Naval titan</p><p>Sunforge Harbor · T3</p><b>11,500 cr · 8,900 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Sea"><i aria-hidden="true" class="unit-stamp cx4 cy8"></i><div><small>Sunforge · Sea</small><h3>Goldsail</h3><p>Bombard ship</p><p>Sunforge Harbor · T3</p><b>3,190 cr · 2,000 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Sea"><i aria-hidden="true" class="unit-stamp cx5 cy8"></i><div><small>Nightfall · Sea</small><h3>Wreck Dredger</h3><p>Builder &amp; repair</p><p>Drowned Shipyard · T1</p><b>490 cr · 440 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Sea"><i aria-hidden="true" class="unit-stamp cx6 cy8"></i><div><small>Nightfall · Sea</small><h3>Shrike Skiff</h3><p>Scout ship</p><p>Drowned Shipyard · T1</p><b>570 cr · 398 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Sea"><i aria-hidden="true" class="unit-stamp cx7 cy8"></i><div><small>Nightfall · Sea</small><h3>Chain Angler</h3><p>Harpoon ship</p><p>Drowned Shipyard · T1</p><b>945 cr · 721 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Sea"><i aria-hidden="true" class="unit-stamp cx8 cy8"></i><div><small>Nightfall · Sea</small><h3>Bone Ram</h3><p>Armoured ram</p><p>Drowned Shipyard · T2</p><b>1,290 cr · 1,485 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Diver"><i aria-hidden="true" class="unit-stamp cx9 cy8"></i><div><small>Nightfall · Diver</small><h3>Stingwraith</h3><p>Submerged hunter</p><p>Drowned Shipyard · T2</p><b>1,660 cr · 810 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Sea"><i aria-hidden="true" class="unit-stamp cx10 cy8"></i><div><small>Nightfall · Sea</small><h3>Ribcutter</h3><p>Picket boat</p><p>Drowned Shipyard · T2</p><b>1,290 cr · 790 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Diver"><i aria-hidden="true" class="unit-stamp cx11 cy8"></i><div><small>Nightfall · Diver</small><h3>Voidsting</h3><p>Submerged hunter</p><p>Drowned Shipyard · T2</p><b>2,240 cr · 1,400 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Sea"><i aria-hidden="true" class="unit-stamp cx0 cy9"></i><div><small>Nightfall · Sea</small><h3>Grave Barge</h3><p>Siege ship</p><p>Drowned Shipyard · T3</p><b>2,770 cr · 1,408 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Sea"><i aria-hidden="true" class="unit-stamp cx1 cy9"></i><div><small>Nightfall · Sea</small><h3>Abyss Kraken</h3><p>Sea monster</p><p>Drowned Shipyard · T3</p><b>4,980 cr · 4,474 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Sea"><i aria-hidden="true" class="unit-stamp cx2 cy9"></i><div><small>Nightfall · Sea</small><h3>Gravetide</h3><p>Naval titan</p><p>Drowned Shipyard · T3</p><b>11,500 cr · 9,450 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Sea"><i aria-hidden="true" class="unit-stamp cx3 cy9"></i><div><small>Nightfall · Sea</small><h3>Sable Ark</h3><p>Siege barque</p><p>Drowned Shipyard · T3</p><b>3,190 cr · 2,120 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Forms"><i aria-hidden="true" class="unit-stamp cx4 cy9"></i><div><small>Sunforge · Forms</small><h3>Emberling</h3><p>Summon</p><p>Starweaver, Lion Standard or Temple Mage</p><b>150 cr per pair · 99 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Forms"><i aria-hidden="true" class="unit-stamp cx5 cy9"></i><div><small>Sunforge · Forms</small><h3>Gateward (braced)</h3><p>Alternate stance</p><p>Gateward</p><b>Free · 670 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Forms"><i aria-hidden="true" class="unit-stamp cx6 cy9"></i><div><small>Sunforge · Forms</small><h3>Tidewalker (Submerged)</h3><p>Alternate stance</p><p>Tidewalker</p><b>Free · 535 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Forms"><i aria-hidden="true" class="unit-stamp cx7 cy9"></i><div><small>Nightfall · Forms</small><h3>Bogfiend (Submerged)</h3><p>Alternate stance</p><p>Bogfiend</p><b>Free · 501 HP</b></div></li>
+      <li class="wild" data-faction="Wild Hunt" data-kind="Bosses"><i aria-hidden="true" class="unit-stamp cx8 cy9"></i><div><small>Wild Hunt · Land</small><h3>Cinderclaw</h3><p>Molten Shell</p><b>13,800 HP</b></div></li>
+      <li class="wild" data-faction="Wild Hunt" data-kind="Bosses"><i aria-hidden="true" class="unit-stamp cx9 cy9"></i><div><small>Wild Hunt · Land</small><h3>Verdant Hart</h3><p>Briar Lance</p><b>15,600 HP</b></div></li>
+      <li class="wild" data-faction="Wild Hunt" data-kind="Bosses"><i aria-hidden="true" class="unit-stamp cx10 cy9"></i><div><small>Wild Hunt · Air</small><h3>Tempest Roc</h3><p>Sky Hunt</p><b>11,900 HP</b></div></li>
+      <li class="wild" data-faction="Wild Hunt" data-kind="Bosses"><i aria-hidden="true" class="unit-stamp cx11 cy9"></i><div><small>Wild Hunt · Air</small><h3>Noctilune</h3><p>Moon Dust</p><b>11,500 HP</b></div></li>
+      <li class="wild" data-faction="Wild Hunt" data-kind="Bosses"><i aria-hidden="true" class="unit-stamp cx0 cy10"></i><div><small>Wild Hunt · Sea</small><h3>Drowned King</h3><p>Deep Current</p><b>16,300 HP</b></div></li>
+      <li class="wild" data-faction="Wild Hunt" data-kind="Bosses"><i aria-hidden="true" class="unit-stamp cx1 cy10"></i><div><small>Wild Hunt · Sea</small><h3>Trident Maw</h3><p>Brine Fang</p><b>16,800 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx2 cy10"></i><div><small>Sunforge · Buildings</small><h3>Sunforge Hall</h3><p>Workers and infantry</p><p>Construction · T1</p><b>1,950 cr · 3,350 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx3 cy10"></i><div><small>Nightfall · Buildings</small><h3>Nightfall Crypt</h3><p>Workers and infantry</p><p>Construction · T1</p><b>1,950 cr · 3,350 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx4 cy10"></i><div><small>Sunforge · Buildings</small><h3>Sunforge Forge</h3><p>Infantry and siege</p><p>Construction · T1</p><b>940 cr · 2,200 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx5 cy10"></i><div><small>Nightfall · Buildings</small><h3>Spore Pit</h3><p>Infantry and siege</p><p>Construction · T1</p><b>940 cr · 2,200 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx6 cy10"></i><div><small>Sunforge · Buildings</small><h3>Dawn Spire</h3><p>Casters, flyers and giants</p><p>Construction · T1</p><b>1,520 cr · 2,410 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx7 cy10"></i><div><small>Nightfall · Buildings</small><h3>Royal Haunt</h3><p>Casters, flyers and giants</p><p>Construction · T1</p><b>1,520 cr · 2,410 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx8 cy10"></i><div><small>Sunforge · Buildings</small><h3>Sunforge Harbor</h3><p>Fleets</p><p>Construction · T1</p><b>1,320 cr · 2,040 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx9 cy10"></i><div><small>Nightfall · Buildings</small><h3>Drowned Shipyard</h3><p>Fleets</p><p>Construction · T1</p><b>1,320 cr · 2,040 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx10 cy10"></i><div><small>Sunforge · Buildings</small><h3>Amber Mine</h3><p>Resource pool income</p><p>Construction · T1</p><b>720 cr · 1,120 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx11 cy10"></i><div><small>Nightfall · Buildings</small><h3>Deep Mine</h3><p>Resource pool income</p><p>Construction · T1</p><b>720 cr · 1,120 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx0 cy11"></i><div><small>Sunforge · Buildings</small><h3>Sun Beacon</h3><p>Land and air defence</p><p>Construction · T1</p><b>830 cr · 1,310 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx1 cy11"></i><div><small>Nightfall · Buildings</small><h3>Bone Beacon</h3><p>Land and air defence</p><p>Construction · T1</p><b>830 cr · 1,310 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx2 cy11"></i><div><small>Sunforge · Buildings</small><h3>Pearl Works</h3><p>Open water income</p><p>Construction · T1</p><b>1,570 cr · 1,190 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx3 cy11"></i><div><small>Nightfall · Buildings</small><h3>Brine Shrine</h3><p>Open water income</p><p>Construction · T1</p><b>1,570 cr · 1,190 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx4 cy11"></i><div><small>Sunforge · Buildings</small><h3>Trident Bastion</h3><p>Sea fortress</p><p>Construction · T1</p><b>1,230 cr · 1,670 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx5 cy11"></i><div><small>Nightfall · Buildings</small><h3>Abyss Watch</h3><p>Sea fortress</p><p>Construction · T1</p><b>1,230 cr · 1,670 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx6 cy11"></i><div><small>Sunforge · Buildings</small><h3>Ember Catapult</h3><p>Ground splash</p><p>Construction · T1</p><b>1,200 cr · 1,390 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx7 cy11"></i><div><small>Nightfall · Buildings</small><h3>Skull Catapult</h3><p>Ground splash</p><p>Construction · T1</p><b>1,200 cr · 1,390 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx8 cy11"></i><div><small>Sunforge · Buildings</small><h3>Sunsteel Ballista</h3><p>Armour piercing</p><p>Construction · T1</p><b>1,020 cr · 1,180 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx9 cy11"></i><div><small>Nightfall · Buildings</small><h3>Grave Ballista</h3><p>Armour piercing</p><p>Construction · T1</p><b>1,020 cr · 1,180 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx10 cy11"></i><div><small>Sunforge · Buildings</small><h3>Repeating Scorpion</h3><p>Rapid bolts</p><p>Construction · T1</p><b>960 cr · 1,200 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx11 cy11"></i><div><small>Nightfall · Buildings</small><h3>Spine Repeater</h3><p>Rapid bolts</p><p>Construction · T1</p><b>960 cr · 1,200 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx0 cy12"></i><div><small>Sunforge · Buildings</small><h3>Fire Siphon</h3><p>Close defence</p><p>Construction · T1</p><b>890 cr · 1,580 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx1 cy12"></i><div><small>Nightfall · Buildings</small><h3>Plague Siphon</h3><p>Close defence</p><p>Construction · T1</p><b>890 cr · 1,580 HP</b></div></li>
+      <li class="sunset" data-faction="Sunforge" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx2 cy12"></i><div><small>Sunforge · Buildings</small><h3>Dawn Trebuchet</h3><p>Long range siege</p><p>Construction · T1</p><b>2,450 cr · 1,720 HP</b></div></li>
+      <li class="violet" data-faction="Nightfall" data-kind="Buildings"><i aria-hidden="true" class="unit-stamp cx3 cy12"></i><div><small>Nightfall · Buildings</small><h3>Bone Trebuchet</h3><p>Long range siege</p><p>Construction · T1</p><b>2,450 cr · 1,720 HP</b></div></li>
+    </ul>
+    <button class="btn ghost" id="expand-roster" type="button" aria-controls="roster-cards" aria-expanded="false" hidden>Show all entries</button>
+  </section>
+  <section class="wrap field" id="maps" aria-labelledby="map-title">
+    <p class="kicker">Custom maps · Tidewing</p>
+    <h2 id="map-title">Six battlefields</h2>
+    <p>All six come with v4.3. Open a preview to plan your start. Land units cross on the bridge deck only.</p>
+    <div class="map-list">
+      <a href="/art/maps/cinder_ford.webp" aria-label="Open Cinder Ford map preview"><img src="/art/maps/cinder_ford.webp" alt="" width="560" height="392" loading="lazy"><div><small>2 players · 240 × 168</small><h3>Cinder Ford</h3><p>Ash cliffs and lava ruins</p></div></a>
+      <a href="/art/maps/eclipse_strait.webp" aria-label="Open Eclipse Strait map preview"><img src="/art/maps/eclipse_strait.webp" alt="" width="560" height="392" loading="lazy"><div><small>2 players · 177 × 113</small><h3>Eclipse Strait</h3><p>Three guarded crossings and 20 mines</p></div></a>
+      <a href="/art/maps/corona_basin.webp" aria-label="Open Corona Basin map preview"><img src="/art/maps/corona_basin.webp" alt="" width="560" height="392" loading="lazy"><div><small>4 players · 700 × 700</small><h3>Corona Basin</h3><p>Amber woods around a ring road</p></div></a>
+      <a href="/art/maps/frostwake_sound.webp" aria-label="Open Frostwake Sound map preview"><img src="/art/maps/frostwake_sound.webp" alt="" width="560" height="392" loading="lazy"><div><small>4 players · 352 × 256</small><h3>Frostwake Sound</h3><p>A sea gate between ice cliffs</p></div></a>
+      <a href="/art/maps/wyrmwater.webp" aria-label="Open Wyrmwater map preview"><img src="/art/maps/wyrmwater.webp" alt="" width="560" height="392" loading="lazy"><div><small>6 players · 700 × 700</small><h3>Wyrmwater</h3><p>Jade banks and dragon bones</p></div></a>
+      <a href="/art/maps/starfall_reach.webp" aria-label="Open Starfall Reach map preview"><img src="/art/maps/starfall_reach.webp" alt="" width="560" height="392" loading="lazy"><div><small>8 players · 700 × 700</small><h3>Starfall Reach</h3><p>Moonstones and fortified islands</p></div></a>
+    </div>
+    <p>Playing v3.9.1? <a href="#download/eclipse-strait">Download Eclipse Strait separately</a> (3.0 MB). <a href="https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v4.3/Shattered-Crowns-Maps.rwmod" target="_blank" rel="noopener noreferrer">Shattered Crowns pack</a> includes all six original layouts. Disable duplicate maps for v4.3.</p>
+  </section>
+  <section class="install" id="install" aria-labelledby="how">
+    <div class="wrap">
+      <div class="sectionrow">
+        <h2 id="how">Install guide</h2>
+        <div class="switch" role="group" aria-label="Choose your platform">
+          <button data-for="android" aria-pressed="true"><svg class="i"><use href="#mobile"/></svg>Android</button>
+          <button data-for="pc" aria-pressed="false"><svg class="i"><use href="#pc"/></svg>PC</button>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><h3>Choose a release</h3><p>Sign in to GitHub with access to the private repository. Download the <strong>.rwmod</strong> or extract it from the ZIP. Use Rusted Warfare 1.15 or newer.</p></li>
+        <li id="platform" aria-live="polite"><h3>Import in the game</h3><p>Open Rusted Warfare, tap <strong>Mods</strong>, then <strong>Import mod file</strong>. Pick the .rwmod in your Downloads folder.</p></li>
+        <li><h3>Start a skirmish</h3><p>Disable older copies, enable your chosen release and reload the mods. In a new skirmish, select your faction at the base. The original Legion uses a Builder instead.</p></li>
+      </ol>
+      <p class="hint">For multiplayer, everyone needs the same mod version. Choose a map with water to use the fleets in v3.4 and later.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap footer"><a class="brand" href="#home"><img src="art/sigil.svg" width="35" height="35" alt=""><span>Sunforge <b>vs</b> Nightfall</span></a>
+<p>Independent mod for Rusted Warfare. Contains stylized combat and gore.</p><a href="/units">v3.6 animations</a><a href="#credits">Credits</a></div></footer>
+<dialog id="panel" aria-labelledby="panel-title">
+  <button id="exit" aria-label="Close" autofocus><svg class="i"><use href="#close"/></svg></button>
+  <div id="panelbody"></div>
+</dialog>
+</body>
+</html>
