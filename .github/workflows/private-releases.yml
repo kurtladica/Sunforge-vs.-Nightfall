@@ -1,0 +1,27 @@
+name: Publish private mod releases
+
+on:
+  push:
+    branches: [migration/private-releases]
+    paths: [scripts/publish-releases.py]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sunforge-private-release-import
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'kurtladica/Sunforge-vs.-Nightfall' && github.event.repository.private == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate every package, publish missing assets and verify downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publish-releases.py
