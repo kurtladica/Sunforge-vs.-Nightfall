@@ -15,8 +15,8 @@ concurrency:
 jobs:
   publish:
     if: github.repository == 'kurtladica/Sunforge-vs.-Nightfall' && github.event.repository.private == true
-    runs-on: ubuntu-24.04-arm
-    timeout-minutes: 24
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
