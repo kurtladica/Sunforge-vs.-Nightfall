@@ -3,20 +3,16 @@ name: Publish private mod releases
 on:
   push:
     branches: [migration/private-releases]
-    paths: [scripts/publish-releases.py, .github/workflows/private-releases.yml]
+    paths: [.github/workflows/private-releases.yml]
 
 permissions:
   contents: write
 
-concurrency:
-  group: sunforge-private-release-import
-  cancel-in-progress: true
-
 jobs:
   publish:
     if: github.repository == 'kurtladica/Sunforge-vs.-Nightfall' && github.event.repository.private == true
-    runs-on: ubuntu-slim
-    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
