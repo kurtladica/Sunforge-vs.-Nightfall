@@ -13,6 +13,7 @@ from export import STORE, restore
 
 REPO = 'kurtladica/Sunforge-vs.-Nightfall'
 SNAPSHOT = 'b669b9b8dc62042bc15d615937fc755bcd4f891a'
+GUIDE = '968e623591ef59e1b4ef246c878fddefe03be304'
 ROOT = 'repos/' + REPO
 MAPS = Path('maps/Shattered-Crowns-Maps.rwmod')
 VERSIONS = ['original', *[f'2.{i}' for i in range(10)],
@@ -94,8 +95,14 @@ def verify_asset(asset, expected):
 
 
 def publish(catalog, out):
-    require(os.getenv('GITHUB_REPOSITORY') == REPO and os.getenv('GITHUB_REF') == 'refs/heads/migration/private-releases', 'Wrong destination')
-    require(api()['private'] is True and api('/git/ref/heads/main')['object']['sha'] == SNAPSHOT, 'Check visibility or main')
+    if os.getenv('GITHUB_ACTIONS') == 'true':
+        require(os.getenv('GITHUB_REPOSITORY') == REPO and os.getenv('GITHUB_REF') == 'refs/heads/migration/private-releases', 'Wrong destination')
+    else:
+        require(sys.argv[1:] == ['--publish'], 'Pass --offline to verify or --publish to upload with your signed-in GitHub CLI.')
+        subprocess.run(['gh','auth','status','--hostname','github.com'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    require(api()['private'] is True, 'Keep the repository private')
+    require(api('/git/ref/heads/backup/before-releases-b669b9b')['object']['sha'] == SNAPSHOT, 'Check backup')
+    require(api('/git/ref/heads/main')['object']['sha'] in (SNAPSHOT, GUIDE), 'Check main before proceeding')
     records = api('/releases?per_page=100')
     existing = {r['tag_name']:r for r in records}
     require(len(existing) == len(records) and existing.keys() <= catalog.keys(), 'Unexpected releases')
@@ -132,11 +139,12 @@ def publish(catalog, out):
 
 
 if __name__ == '__main__':
+    os.chdir(Path(__file__).resolve().parents[1])
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)
         catalog = prepare(out)
         if sys.argv[1:] == ['--offline']:
             print(json.dumps(catalog, indent=2))
         else:
-            require(len(sys.argv) == 1, 'Unexpected arguments')
+            require(sys.argv[1:] in ([], ['--publish']), 'Unexpected arguments')
             publish(catalog, out)
