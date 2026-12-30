@@ -10,3 +10,7 @@ button.onclick=()=>{
 }
 input.addEventListener('input',()=>document.getElementById('notice').textContent='')
 window.addEventListener('pageshow',e=>{if(e.persisted)location.replace('/')})
+
+if (/^#download\/(?:original|eclipse-strait|\d+\.\d+(?:\.\d+)?)$/.test(location.hash)) {
+  try { sessionStorage.setItem('requested-release', JSON.stringify([location.hash, Date.now()])) } catch {}
+}

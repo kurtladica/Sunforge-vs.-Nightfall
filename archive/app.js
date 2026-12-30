@@ -227,6 +227,13 @@ document.addEventListener('click',ev=>{
   }
 });
 window.addEventListener('popstate',route);
+try {
+  const [requested,at]=JSON.parse(sessionStorage.getItem('requested-release')||'[]');
+  sessionStorage.removeItem('requested-release');
+  if(!location.hash && Date.now()-at<10*60*1000 && [battleground,...releases].some(r=>requested==='#download/'+r.id)){
+    history.replaceState(null,'',requested);
+  }
+} catch {}
 drawArchive();route();
 
 // Keep the current field guide independent of the v3.6 animation viewer.

@@ -4,19 +4,17 @@
 
 **Tidewing v4.3** · Rusted Warfare 1.15+ · 71.0 MB · 112 recruits · 6 bosses · 6 maps
 
-[Get the mod](#get-the-mod) · [Recruits](#recruitment-guide) · [Summons and stances](#summons-and-stances) · [Bosses](#wild-hunt) · [Buildings](#buildings) · [Maps](#maps) · [All 25 releases](#release-archive)
+[Get the mod](#get-the-mod) · [Recruits](#recruitment-guide) · [Summons and stances](#summons-and-stances) · [Bosses](#wild-hunt) · [Buildings](#buildings) · [Maps](#maps) · [All 25 releases](#all-25-versions)
 
 ## Get the mod
 
-[Open the private Tidewing download](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/4.3) or export any version from a local copy of this repository. The archive shares files between releases to save space.
+[**Download Tidewing v4.3**](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/4.3) · [All versions](#all-25-versions) · [GitHub Releases](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases) · [Checksums](SHA256SUMS)
 
-```sh
-python3 scripts/export.py 4.3
-```
+The private site has all 25 versions. Choose **.rwmod** for direct import or **.zip** to extract the same file. The GitHub Releases list is separate and requires repository access.
 
-Open `exports/Sunforge-Nightfall-v4.3.rwmod` with Rusted Warfare. **Enable one version at a time.** Disable separate copies of Eclipse Strait and Shattered Crowns before reloading. The game lists all six battlefields under **Custom Maps**.
+On Android, open **Rusted Warfare → Mods → Import mod file** and select the `.rwmod`. On PC, place it in `mods/units`.
 
-For older builds, use the ID in the [release archive](#release-archive). Add `--zip` to wrap the mod in a ZIP, or `--out` followed by a folder name to choose where to save it.
+**Enable one version at a time.** Disable separate copies of Eclipse Strait and Shattered Crowns before reloading Tidewing. All six battlefields appear under **Custom Maps**.
 
 ## Recruitment guide
 
@@ -316,51 +314,53 @@ Tidewing includes the Wild Realms terrain on five maps and the original landscap
 | ![Wyrmwater starting positions](archive/art/maps/wyrmwater.webp) | ![Starfall Reach starting positions](archive/art/maps/starfall_reach.webp) |
 | **Wyrmwater** · 6 players · 700 × 700 | **Starfall Reach** · 8 players · 700 × 700 |
 
-**Standalone maps** · [Shattered-Crowns-Maps.rwmod](maps/Shattered-Crowns-Maps.rwmod) contains the six v4.0 layouts with guarded bridges. For Eclipse Strait alone, run `python3 scripts/export.py eclipse-strait`. Use one copy of each map.
+**Standalone maps** · [Shattered-Crowns-Maps.rwmod](maps/Shattered-Crowns-Maps.rwmod) contains the six v4.0 layouts with guarded bridges. [Download Eclipse Strait](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/eclipse-strait) for v3.9.1. Use one copy of each map.
 
-## Release archive
+<a id="release-archive"></a>
 
-Choose a release by its ID. For example, `python3 scripts/export.py 3.9.1 --zip` restores the Fury of the Hunt hotfix. It replaces the broken v3.9 build.
+## All 25 versions
+
+Choose a version to open its download panel on the private site. The Fury of the Hunt hotfix v3.9.1 replaces v3.9.
 
 ### 4.x
 
-| ID | Release | Size | Highlights |
+| Download | Release | Size | Highlights |
 | --- | --- | --- | --- |
-| `4.3` | Tidewing | 71.0 MB | The Kraken and Leviathan move and strike anew. Classic wyverns and dragons return. |
-| `4.2` | Wild Realms | 60.8 MB | Five rebuilt fantasy landscapes plus Eclipse Strait. |
-| `4.1` | Reforged | 55.8 MB | 92 remodeled forms with eight-way movement and new attack animations. |
-| `4.0` | Shattered Crowns | 76.1 MB | 18 new recruits and 3 new three-phase bosses. |
+| [4.3](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/4.3) | Tidewing | 71.0 MB | The Kraken and Leviathan move and strike anew. Classic wyverns and dragons return. |
+| [4.2](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/4.2) | Wild Realms | 60.8 MB | Five rebuilt fantasy landscapes plus Eclipse Strait. |
+| [4.1](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/4.1) | Reforged | 55.8 MB | 92 remodeled forms with eight-way movement and new attack animations. |
+| [4.0](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/4.0) | Shattered Crowns | 76.1 MB | 18 new recruits and 3 new three-phase bosses. |
 
 ### 3.x
 
-| ID | Release | Size | Highlights |
+| Download | Release | Size | Highlights |
 | --- | --- | --- | --- |
-| `3.9.1` | Fury of the Hunt | 66.4 MB | Three bosses change tactics mid-fight. Watch their crests for a warning. |
-| `3.8` | High Tide | 70.3 MB | Larger fleets, shipyards, mines and coastal defenses. |
-| `3.7` | Titans of the Tide | 70.3 MB | Two naval titans join the fleets. |
-| `3.6` | Rise of the Colossi | 66.7 MB | Three larger bosses, restored siege weapons and bigger strongholds. |
-| `3.5` | Wild Hunt | 59.7 MB | Three roaming bosses, bounty rewards, and 14 redesigned naval units. |
-| `3.4` | Tides of War | 51.5 MB | Two fleets, six sea structures, and upgraded castles and defenses. |
-| `3.3` | Wings of Dragonfall | 44.7 MB | New flight, combat, and death animations for eight flying creatures. |
-| `3.2` | Dragonfall | 40.0 MB | Dragons and demons join the war, with three tiers for every building. |
-| `3.1` | Ancient Legions | 32.3 MB | Redesigned chariots, infantry, siege crews, and spellcasters. |
-| `3.0` | Ancient Legions | 25.1 MB | Thirty warriors inspired by ancient armies join the two factions. |
+| [3.9.1](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/3.9.1) | Fury of the Hunt | 66.4 MB | Three bosses change tactics mid-fight. Watch their crests for a warning. |
+| [3.8](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/3.8) | High Tide | 70.3 MB | Larger fleets, shipyards, mines and coastal defenses. |
+| [3.7](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/3.7) | Titans of the Tide | 70.3 MB | Two naval titans join the fleets. |
+| [3.6](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/3.6) | Rise of the Colossi | 66.7 MB | Three larger bosses, restored siege weapons and bigger strongholds. |
+| [3.5](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/3.5) | Wild Hunt | 59.7 MB | Three roaming bosses, bounty rewards, and 14 redesigned naval units. |
+| [3.4](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/3.4) | Tides of War | 51.5 MB | Two fleets, six sea structures, and upgraded castles and defenses. |
+| [3.3](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/3.3) | Wings of Dragonfall | 44.7 MB | New flight, combat, and death animations for eight flying creatures. |
+| [3.2](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/3.2) | Dragonfall | 40.0 MB | Dragons and demons join the war, with three tiers for every building. |
+| [3.1](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/3.1) | Ancient Legions | 32.3 MB | Redesigned chariots, infantry, siege crews, and spellcasters. |
+| [3.0](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/3.0) | Ancient Legions | 25.1 MB | Thirty warriors inspired by ancient armies join the two factions. |
 
 ### 2.x and the original
 
-| ID | Release | Size | Highlights |
+| Download | Release | Size | Highlights |
 | --- | --- | --- | --- |
-| `2.9` | Golden Kingdom | 23.4 MB | Sunforge gains new medieval castles, towers, and golden armor. |
-| `2.8` | Nightfall Reborn | 23.4 MB | The undead faction gets its own architecture. |
-| `2.7` | Last Stand | 23.0 MB | Animated falls, airborne crashes, and new battlefield effects. |
-| `2.6` | March of the Legions | 21.4 MB | New idle stances, walking cycles, and attacks for all 40 recruits. |
-| `2.5` | Living Strongholds | 16.6 MB | Animated strongholds, mines, and beacons for both sides. |
-| `2.4` | Siegecraft | 14.7 MB | Ten siege defenses aim at targets and animate between shots. |
-| `2.3` | Siege | 16.4 MB | Ten ancient siege defenses and two battle music tracks. |
-| `2.2` | Aftermath | 7.4 MB | Forty-five sound effects and new battlefield remains. |
-| `2.1` | Battlefront | 6.1 MB | Research permanent bonuses and hear new combat sounds. |
-| `2.0` | Sunforge vs Nightfall | 5.7 MB | Nightfall arrives with faction selection and a 40-unit roster. |
-| `original` | Sunforge Legion | 1.9 MB | The original single-faction army with 12 fighters and workers. |
+| [2.9](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/2.9) | Golden Kingdom | 23.4 MB | Sunforge gains new medieval castles, towers, and golden armor. |
+| [2.8](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/2.8) | Nightfall Reborn | 23.4 MB | The undead faction gets its own architecture. |
+| [2.7](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/2.7) | Last Stand | 23.0 MB | Animated falls, airborne crashes, and new battlefield effects. |
+| [2.6](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/2.6) | March of the Legions | 21.4 MB | New idle stances, walking cycles, and attacks for all 40 recruits. |
+| [2.5](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/2.5) | Living Strongholds | 16.6 MB | Animated strongholds, mines, and beacons for both sides. |
+| [2.4](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/2.4) | Siegecraft | 14.7 MB | Ten siege defenses aim at targets and animate between shots. |
+| [2.3](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/2.3) | Siege | 16.4 MB | Ten ancient siege defenses and two battle music tracks. |
+| [2.2](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/2.2) | Aftermath | 7.4 MB | Forty-five sound effects and new battlefield remains. |
+| [2.1](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/2.1) | Battlefront | 6.1 MB | Research permanent bonuses and hear new combat sounds. |
+| [2.0](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/2.0) | Sunforge vs Nightfall | 5.7 MB | Nightfall arrives with faction selection and a 40-unit roster. |
+| [original](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/original) | Sunforge Legion | 1.9 MB | The original single-faction army with 12 fighters and workers. |
 
 [Back to the roster](#recruitment-guide) · [Archive checks](SYNC.md)
 
