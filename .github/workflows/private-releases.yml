@@ -1,0 +1,69 @@
+name: Check private mod downloads
+
+on:
+  push:
+    branches: [migration/private-releases]
+    paths: [.github/workflows/private-releases.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  downloads:
+    if: github.repository == 'kurtladica/Sunforge-vs.-Nightfall' && github.event.repository.private == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: SHA256SUMS
+          sparse-checkout-cone-mode: false
+          ref: 968e623591ef59e1b4ef246c878fddefe03be304
+      - name: Download the private assets and compare their SHA-256 checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          from concurrent.futures import ThreadPoolExecutor
+          import hashlib, json, os, subprocess, tempfile, time, zipfile
+          from pathlib import Path
+
+          repo = os.environ['GITHUB_REPOSITORY']
+          def api(suffix):
+              return json.loads(subprocess.check_output(['gh','api',f'repos/{repo}{suffix}']))
+
+          if not api('')['private']:
+              raise SystemExit('Private repository required')
+          expected = {n:s for s,n in (line.split() for line in Path('SHA256SUMS').read_text().splitlines())}
+          releases = api('/releases?per_page=100')
+          assert len(releases)==25 and not any(r['draft'] or r['prerelease'] for r in releases)
+          assert api('/releases/latest')['tag_name']=='v4.3'
+          files = [a for r in releases for a in r['assets']]
+          assert len(files)==len(expected)==53 and {a['name'] for a in files}==set(expected)
+
+          def download(a):
+              name = a['name']
+              with tempfile.TemporaryDirectory() as d:
+                  f = Path(d) / Path(name).name
+                  for attempt in range(3):
+                      with f.open('wb') as out:
+                          res = subprocess.run(['gh','api',f"repos/{repo}/releases/assets/{a['id']}",'-H','Accept: application/octet-stream'],stdout=out)
+                      if res.returncode==0:
+                          break
+                      time.sleep((attempt+1)*3)
+                  res.check_returncode()
+                  with f.open('rb') as src:
+                      assert f.stat().st_size==a['size'] and hashlib.file_digest(src,'sha256').hexdigest()==expected[name],name
+                  with zipfile.ZipFile(f) as z:
+                      if f.suffix=='.zip':
+                          mod = f.with_suffix('.rwmod').name
+                          assert z.namelist()==[mod], name
+                          with z.open(mod) as src:
+                              assert hashlib.file_digest(src,'sha256').hexdigest()==expected[mod], name
+                      else:
+                          assert z.testzip() is None, name
+                  print('OK',name,flush=True)
+          with ThreadPoolExecutor(max_workers=3) as pool:
+              list(pool.map(download, files))
+          print('25 releases and all 53 downloads verified.')
