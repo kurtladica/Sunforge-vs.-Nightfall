@@ -12,12 +12,67 @@ jobs:
   publish:
     if: github.repository == 'kurtladica/Sunforge-vs.-Nightfall' && github.event.repository.private == true
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Validate every package, publish missing assets and verify downloads
+          ref: b669b9b8dc62042bc15d615937fc755bcd4f891a
+      - name: Upload the nine remaining versions without replacing any release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/publish-releases.py
+        shell: python
+        run: |
+          import base64, json, os, subprocess, tempfile
+          from pathlib import Path
+
+          def gh(*args):
+              return subprocess.check_output(['gh', *args], text=True)
+
+          repo = os.environ['GITHUB_REPOSITORY']
+          snapshot = 'b669b9b8dc62042bc15d615937fc755bcd4f891a'
+          if repo != 'kurtladica/Sunforge-vs.-Nightfall' or gh('api', 'repos/' + repo, '--jq', '.private').strip() != 'true':
+              raise SystemExit('Requires the original private repository.')
+          if gh('api', 'repos/' + repo + '/git/ref/heads/migration/private-releases', '--jq', '.object.sha').strip() != os.environ['GITHUB_SHA']:
+              raise SystemExit('A newer transfer has taken over.')
+
+          catalog = json.loads(subprocess.check_output(['node', '--input-type=module', '-e',
+              "import {releases} from './archive/releases.js'; console.log(JSON.stringify(releases))"]))
+          by_id = {row['id']: row for row in catalog}
+          store = Path('archive/stash')
+          for version in ('3.5','3.6','3.7','3.8','3.9.1','4.0','4.1','4.2','4.3'):
+              tag = 'v' + version
+              existing = json.loads(gh('api', f'repos/{repo}/releases?per_page=100'))
+              if any(r['tag_name'] == tag for r in existing):
+                  print('Leaving existing release alone:', tag, flush=True)
+                  continue
+              row = by_id[version]
+              with tempfile.TemporaryDirectory() as d:
+                  assets = []
+                  for key in ([version, 'eclipse-strait'] if version == '3.9.1' else [version]):
+                      data = json.loads((store / (key + '.json')).read_bytes())
+                      mod = Path(d) / Path(data['filename']).name
+                      blob = bytearray(data['bytes'])
+                      for file, _, ranges in data['parts']:
+                          block = memoryview((store / Path(file).name).read_bytes())
+                          for start, size, dest in ranges:
+                              blob[dest:dest+size] = block[start:start+size]
+                      mod.write_bytes(blob)
+                      before, after = map(base64.b64decode, data['zip'])
+                      wrapper = mod.with_suffix('.zip')
+                      with wrapper.open('wb') as stream:
+                          stream.write(before)
+                          stream.write(blob)
+                          stream.write(after)
+                      assets.extend((str(mod), str(wrapper)))
+                  notes = row['detail'] + '\n\nOpen the mod’s `.rwmod` in Rusted Warfare. Extract the matching ZIP once if you choose that download. Enable one version at a time.'
+                  if version == '3.9.1':
+                      notes += '\n\nEclipse Strait is an optional standalone map. This hotfix replaces v3.9.'
+                  if version == '4.3':
+                      assets.append('maps/Shattered-Crowns-Maps.rwmod')
+                      notes += '\n\nTidewing includes all six maps. Shattered Crowns contains the original v4.0 layouts. Disable duplicate maps.'
+                  notes += '\n\n[File checksums](https://github.com/' + repo + '/blob/c073c85520f4e54743d324fc713b0db22d8de5e6/SHA256SUMS)'
+                  print('Publishing', tag, flush=True)
+                  print(gh('release','create',tag,'--repo',repo,'--target',snapshot,
+                           '--title',tag+' · '+row['title'],'--notes',notes,
+                           '--latest='+('true' if version=='4.3' else 'false'),*assets),flush=True)
