@@ -1,4 +1,4 @@
-name: Publish private mod releases
+name: Check private mod downloads
 
 on:
   push:
@@ -6,10 +6,10 @@ on:
     paths: [.github/workflows/private-releases.yml]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  publish:
+  downloads:
     if: github.repository == 'kurtladica/Sunforge-vs.-Nightfall' && github.event.repository.private == true
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -17,62 +17,53 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-          ref: b669b9b8dc62042bc15d615937fc755bcd4f891a
-      - name: Upload the nine remaining versions without replacing any release
+          sparse-checkout: SHA256SUMS
+          sparse-checkout-cone-mode: false
+          ref: 968e623591ef59e1b4ef246c878fddefe03be304
+      - name: Download the private assets and compare their SHA-256 checksums
         env:
           GH_TOKEN: ${{ github.token }}
         shell: python
         run: |
-          import base64, json, os, subprocess, tempfile
+          from concurrent.futures import ThreadPoolExecutor
+          import hashlib, json, os, subprocess, tempfile, time, zipfile
           from pathlib import Path
 
-          def gh(*args):
-              return subprocess.check_output(['gh', *args], text=True)
-
           repo = os.environ['GITHUB_REPOSITORY']
-          snapshot = 'b669b9b8dc62042bc15d615937fc755bcd4f891a'
-          if repo != 'kurtladica/Sunforge-vs.-Nightfall' or gh('api', 'repos/' + repo, '--jq', '.private').strip() != 'true':
-              raise SystemExit('Requires the original private repository.')
-          if gh('api', 'repos/' + repo + '/git/ref/heads/migration/private-releases', '--jq', '.object.sha').strip() != os.environ['GITHUB_SHA']:
-              raise SystemExit('A newer transfer has taken over.')
+          def api(suffix):
+              return json.loads(subprocess.check_output(['gh','api',f'repos/{repo}{suffix}']))
 
-          catalog = json.loads(subprocess.check_output(['node', '--input-type=module', '-e',
-              "import {releases} from './archive/releases.js'; console.log(JSON.stringify(releases))"]))
-          by_id = {row['id']: row for row in catalog}
-          store = Path('archive/stash')
-          for version in ('3.5','3.6','3.7','3.8','3.9.1','4.0','4.1','4.2','4.3'):
-              tag = 'v' + version
-              existing = json.loads(gh('api', f'repos/{repo}/releases?per_page=100'))
-              if any(r['tag_name'] == tag for r in existing):
-                  print('Leaving existing release alone:', tag, flush=True)
-                  continue
-              row = by_id[version]
+          if not api('')['private']:
+              raise SystemExit('Private repository required')
+          expected = {n:s for s,n in (line.split() for line in Path('SHA256SUMS').read_text().splitlines())}
+          releases = api('/releases?per_page=100')
+          assert len(releases)==25 and not any(r['draft'] or r['prerelease'] for r in releases)
+          assert api('/releases/latest')['tag_name']=='v4.3'
+          files = [a for r in releases for a in r['assets']]
+          assert len(files)==len(expected)==53 and {a['name'] for a in files}==set(expected)
+
+          def download(a):
+              name = a['name']
               with tempfile.TemporaryDirectory() as d:
-                  assets = []
-                  for key in ([version, 'eclipse-strait'] if version == '3.9.1' else [version]):
-                      data = json.loads((store / (key + '.json')).read_bytes())
-                      mod = Path(d) / Path(data['filename']).name
-                      blob = bytearray(data['bytes'])
-                      for file, _, ranges in data['parts']:
-                          block = memoryview((store / Path(file).name).read_bytes())
-                          for start, size, dest in ranges:
-                              blob[dest:dest+size] = block[start:start+size]
-                      mod.write_bytes(blob)
-                      before, after = map(base64.b64decode, data['zip'])
-                      wrapper = mod.with_suffix('.zip')
-                      with wrapper.open('wb') as stream:
-                          stream.write(before)
-                          stream.write(blob)
-                          stream.write(after)
-                      assets.extend((str(mod), str(wrapper)))
-                  notes = row['detail'] + '\n\nOpen the mod’s `.rwmod` in Rusted Warfare. Extract the matching ZIP once if you choose that download. Enable one version at a time.'
-                  if version == '3.9.1':
-                      notes += '\n\nEclipse Strait is an optional standalone map. This hotfix replaces v3.9.'
-                  if version == '4.3':
-                      assets.append('maps/Shattered-Crowns-Maps.rwmod')
-                      notes += '\n\nTidewing includes all six maps. Shattered Crowns contains the original v4.0 layouts. Disable duplicate maps.'
-                  notes += '\n\n[File checksums](https://github.com/' + repo + '/blob/c073c85520f4e54743d324fc713b0db22d8de5e6/SHA256SUMS)'
-                  print('Publishing', tag, flush=True)
-                  print(gh('release','create',tag,'--repo',repo,'--target',snapshot,
-                           '--title',tag+' · '+row['title'],'--notes',notes,
-                           '--latest='+('true' if version=='4.3' else 'false'),*assets),flush=True)
+                  f = Path(d) / Path(name).name
+                  for attempt in range(3):
+                      with f.open('wb') as out:
+                          res = subprocess.run(['gh','api',f"repos/{repo}/releases/assets/{a['id']}",'-H','Accept: application/octet-stream'],stdout=out)
+                      if res.returncode==0:
+                          break
+                      time.sleep((attempt+1)*3)
+                  res.check_returncode()
+                  with f.open('rb') as src:
+                      assert f.stat().st_size==a['size'] and hashlib.file_digest(src,'sha256').hexdigest()==expected[name],name
+                  with zipfile.ZipFile(f) as z:
+                      if f.suffix=='.zip':
+                          mod = f.with_suffix('.rwmod').name
+                          assert z.namelist()==[mod], name
+                          with z.open(mod) as src:
+                              assert hashlib.file_digest(src,'sha256').hexdigest()==expected[mod], name
+                      else:
+                          assert z.testzip() is None, name
+                  print('OK',name,flush=True)
+          with ThreadPoolExecutor(max_workers=3) as pool:
+              list(pool.map(download, files))
+          print('25 releases and all 53 downloads verified.')
