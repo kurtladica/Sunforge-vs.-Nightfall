@@ -22,7 +22,7 @@ export function compile(secret, out='dist', {vercel=false, binding='ARCHIVE_KEY'
   if(!vercel)copyFileSync('.openai/hosting.json',out+'/.openai/hosting.json')
   const add=(src,name)=>{
     const bytes=readFileSync(src)
-    if(/^\/stash\/[0-9a-f]{24}\.bin$/.test(name)){
+    if(/^\/media\/[0-9a-f]{24}\.bin$/.test(name)){
       const nonce=randomBytes(12)
       const subkey=createHmac('sha256',master).update(name).digest()
       const aes=createCipheriv('aes-256-gcm',subkey,nonce)
@@ -38,20 +38,20 @@ export function compile(secret, out='dist', {vercel=false, binding='ARCHIVE_KEY'
     const binary=['.png','.webp','.woff'].includes(ext)
     files[name]=[formats[ext],bytes.toString(binary?'base64':'utf8'),binary]
   }
-  for(const entry of readdirSync('archive',{recursive:true,withFileTypes:true})){
+  for(const entry of readdirSync('site',{recursive:true,withFileTypes:true})){
     if(entry.isDirectory())continue
     if(vercel && /^[0-9a-f]{24}\.bin\.gz$/.test(entry.name))continue
     if(!entry.isFile())throw Error('Irregular input')
     const src=entry.parentPath+'/'+entry.name
-    const name=src.slice('archive'.length)
+    const name=src.slice('site'.length)
     if(name!=='/_headers')add(src,name)
   }
   for(const suffix of ['html','js','css'])add('worker/gate.'+suffix,'/gate.'+suffix)
-  if(!files['/index.html']||!files['/units/index.html']||!Object.keys(sealed).length)throw Error('Incomplete archive')
+  if(!files['/index.html']||!files['/units/index.html']||!Object.keys(sealed).length)throw Error('Incomplete site')
   const worker=readFileSync('worker/index.js','utf8').replaceAll('env.ARCHIVE_KEY','env.'+binding)+'\nconst FILES='+JSON.stringify(files)+'\nconst SEALED='+JSON.stringify(sealed)+'\n'
   if(worker.includes(secret))throw Error('Build contains a secret')
   writeFileSync(out+'/server/index.js',worker)
-  console.log('Built protected archive with',Object.keys(sealed).length,'encrypted blocks.')
+  console.log('Built private site with',Object.keys(sealed).length,'encrypted blocks.')
 }
 export async function hiddenInput(){
   const lines=createInterface({input:process.stdin,terminal:false})

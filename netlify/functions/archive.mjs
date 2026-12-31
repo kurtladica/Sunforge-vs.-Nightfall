@@ -16,12 +16,12 @@ function gateway(path,head){
   const units=path.startsWith('/units')
   const html=`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sunforge vs Nightfall · Private archive</title>
+<title>Sunforge vs Nightfall · Private site</title>
 <link rel="icon" href="/art/sigil.svg"><link rel="stylesheet" href="/gate.css"></head>
-<body><main><div class="seal"><img src="/art/sigil.svg" width="60" height="60" alt=""><span>Private archive</span></div>
+<body><main><div class="seal"><img src="/art/sigil.svg" width="60" height="60" alt=""><span>Private site</span></div>
 <h1>Sunforge <span>vs</span> <strong>Nightfall</strong></h1>
 <p>Continue with the owner’s ChatGPT account.</p>
-<a class="open" href="${owner}${units?'/units':'/'}">Open ${units?'encyclopedia':'private archive'}</a></main></body></html>`
+<a class="open" href="${owner}${units?'/units':'/'}">Open ${units?'encyclopedia':'private site'}</a></main></body></html>`
   return new Response(head?null:html,{headers:{
     'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store',
     'Content-Security-Policy':"default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; frame-ancestors 'none'",

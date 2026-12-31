@@ -101,13 +101,13 @@ async function handle(req,env){
   const url=new URL(req.url)
   const path=url.pathname, head=req.method==='HEAD', get=head||req.method==='GET'
   if(get && publicFiles.has(path))return file(path,head)
-  if(!env.ARCHIVE_KEY||(!env.AUTH&&(!env.DB||!env.ADMIN_VERIFIER||!env.ADMIN_PEPPER)))return reply('Archive temporarily locked.',503)
+  if(!env.ARCHIVE_KEY||(!env.AUTH&&(!env.DB||!env.ADMIN_VERIFIER||!env.ADMIN_PEPPER)))return reply('Site temporarily locked.',503)
   const now=Math.floor(Date.now()/1000)
   const account=env.AUTH?null:await digest(req.headers.get('oai-authenticated-user-id')||'private-archive')
   if(!get){
     if(req.method!=='POST'||!['/lock','/unlock'].includes(path))return reply('Method not allowed.',405)
     const site=req.headers.get('Sec-Fetch-Site')
-    if(req.headers.get('Origin')!==url.origin || (site && site!=='same-origin'))return reply('Use the archive sign-in page.',403)
+    if(req.headers.get('Origin')!==url.origin || (site && site!=='same-origin'))return reply('Use the site sign-in page.',403)
     if(path==='/unlock')return unlock(req,env,account,now)
     if(env.AUTH)return redirect('/',cookie('',0,true))
     const hash=await sessionHash(req,env,account)
@@ -124,7 +124,7 @@ async function handle(req,env){
       'SELECT expires FROM archive_sessions WHERE token_hash=?1 AND expires>?2'
     ).bind(hash,now).first()
   }
-  if(!session) return pages.has(path)?signIn(path,'',200,head):reply(head?null:'Sign in to open the archive.',401)
+  if(!session) return pages.has(path)?signIn(path,'',200,head):reply(head?null:'Sign in to open the site.',401)
   if(path==='/session')return reply(head?null:JSON.stringify({remaining:session.expires-now}),200,'application/json')
   if(Object.hasOwn(SEALED,path)){
     // No master key is sent to the browser. A ticket unlocks only one encrypted block.
@@ -137,6 +137,6 @@ async function handle(req,env){
 export default {
   async fetch(request,env){
     try {return await handle(request,env)}
-    catch {return reply('The archive is temporarily unavailable.',503)}
+    catch {return reply('The site is temporarily unavailable.',503)}
   }
 }

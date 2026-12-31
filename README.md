@@ -4,17 +4,15 @@
 
 **Tidewing v4.3** · Rusted Warfare 1.15+ · 71.0 MB · 112 recruits · 6 bosses · 6 maps
 
-[Get the mod](#get-the-mod) · [Recruits](#recruitment-guide) · [Summons and stances](#summons-and-stances) · [Bosses](#wild-hunt) · [Buildings](#buildings) · [Maps](#maps) · [All 25 releases](#all-25-versions)
+[Get the mod](#get-the-mod) · [Recruits](#recruitment-guide) · [Summons and stances](#summons-and-stances) · [Bosses](#wild-hunt) · [Buildings](#buildings) · [Maps](#maps) · [All 25 releases](#github-releases)
 
 ## Get the mod
 
-[**Download Tidewing v4.3**](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/4.3) · [All versions](#all-25-versions) · [GitHub Releases](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases) · [Checksums](SHA256SUMS)
+[**Download Tidewing v4.3 (.rwmod)**](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v4.3/Sunforge-Nightfall-v4.3.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v4.3/Sunforge-Nightfall-v4.3.zip) · [Release notes](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/v4.3) · [All GitHub Releases](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases) · [Checksums](SHA256SUMS) · [Private site](https://sunforge-nightfall.palawan-3494.chatgpt.site/)
 
-The private site has all 25 versions. Choose **.rwmod** for direct import or **.zip** to extract the same file. The GitHub Releases list is separate and requires repository access.
+Sign in to GitHub with an account that has access to this private repository. If a link opens a 404 page, check which account is signed in. On Android, open **Rusted Warfare → Mods → Import mod file** and select the `.rwmod`. On PC, place it in `mods/units`. If you chose the ZIP, extract it once.
 
-On Android, open **Rusted Warfare → Mods → Import mod file** and select the `.rwmod`. On PC, place it in `mods/units`.
-
-**Enable one version at a time.** Disable separate copies of Eclipse Strait and Shattered Crowns before reloading Tidewing. All six battlefields appear under **Custom Maps**.
+**Enable one version at a time.** Tidewing includes six battlefields under **Custom Maps**. Disable separate copies of Eclipse Strait and Shattered Crowns before reloading.
 
 ## Recruitment guide
 
@@ -307,61 +305,62 @@ Tidewing includes the Wild Realms terrain on five maps and the original landscap
 
 | Map previews | Map previews |
 | --- | --- |
-| ![Cinder Ford starting positions](archive/art/maps/cinder_ford.webp) | ![Eclipse Strait starting positions](archive/art/maps/eclipse_strait.webp) |
+| ![Cinder Ford starting positions](site/art/maps/cinder_ford.webp) | ![Eclipse Strait starting positions](site/art/maps/eclipse_strait.webp) |
 | **Cinder Ford** · 2 players · 240 × 168 | **Eclipse Strait** · 2 players · 177 × 113 |
-| ![Corona Basin starting positions](archive/art/maps/corona_basin.webp) | ![Frostwake Sound starting positions](archive/art/maps/frostwake_sound.webp) |
+| ![Corona Basin starting positions](site/art/maps/corona_basin.webp) | ![Frostwake Sound starting positions](site/art/maps/frostwake_sound.webp) |
 | **Corona Basin** · 4 players · 700 × 700 | **Frostwake Sound** · 4 players · 352 × 256 |
-| ![Wyrmwater starting positions](archive/art/maps/wyrmwater.webp) | ![Starfall Reach starting positions](archive/art/maps/starfall_reach.webp) |
+| ![Wyrmwater starting positions](site/art/maps/wyrmwater.webp) | ![Starfall Reach starting positions](site/art/maps/starfall_reach.webp) |
 | **Wyrmwater** · 6 players · 700 × 700 | **Starfall Reach** · 8 players · 700 × 700 |
 
-**Standalone maps** · [Shattered-Crowns-Maps.rwmod](maps/Shattered-Crowns-Maps.rwmod) contains the six v4.0 layouts with guarded bridges. [Download Eclipse Strait](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/eclipse-strait) for v3.9.1. Use one copy of each map.
+**Standalone maps** · [Shattered Crowns](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v4.3/Shattered-Crowns-Maps.rwmod) contains the six v4.0 layouts with guarded bridges. [Eclipse Strait](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v3.9.1/Eclipse-Strait.rwmod) ([ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v3.9.1/Eclipse-Strait.zip)) is the 1v1 map for v3.9.1. Use one copy of each map.
 
 <a id="release-archive"></a>
+<a id="all-25-versions"></a>
 
-## All 25 versions
+## GitHub Releases
 
-Choose a version to open its download panel on the private site. The Fury of the Hunt hotfix v3.9.1 replaces v3.9.
+Select a version for its release notes. Download **.rwmod** to play directly or **ZIP** to extract the same mod. GitHub’s automatic **Source code** downloads contain the repository. The v3.9.1 hotfix replaces v3.9.
 
 ### 4.x
 
-| Download | Release | Size | Highlights |
-| --- | --- | --- | --- |
-| [4.3](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/4.3) | Tidewing | 71.0 MB | The Kraken and Leviathan move and strike anew. Classic wyverns and dragons return. |
-| [4.2](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/4.2) | Wild Realms | 60.8 MB | Five rebuilt fantasy landscapes plus Eclipse Strait. |
-| [4.1](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/4.1) | Reforged | 55.8 MB | 92 remodeled forms with eight-way movement and new attack animations. |
-| [4.0](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/4.0) | Shattered Crowns | 76.1 MB | 18 new recruits and 3 new three-phase bosses. |
+| Version | Release | Size | Downloads | Highlights |
+| --- | --- | --- | --- | --- |
+| [v4.3](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/v4.3) | Tidewing | 71.0 MB | [.rwmod](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v4.3/Sunforge-Nightfall-v4.3.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v4.3/Sunforge-Nightfall-v4.3.zip) | The Kraken and Leviathan move and strike anew. Classic wyverns and dragons return. |
+| [v4.2](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/v4.2) | Wild Realms | 60.8 MB | [.rwmod](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v4.2/Sunforge-Nightfall-v4.2.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v4.2/Sunforge-Nightfall-v4.2.zip) | Five rebuilt fantasy landscapes plus Eclipse Strait. |
+| [v4.1](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/v4.1) | Reforged | 55.8 MB | [.rwmod](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v4.1/Sunforge-Nightfall-v4.1.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v4.1/Sunforge-Nightfall-v4.1.zip) | 92 remodeled forms with eight-way movement and new attack animations. |
+| [v4.0](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/v4.0) | Shattered Crowns | 76.1 MB | [.rwmod](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v4.0/Sunforge-Nightfall-v4.0.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v4.0/Sunforge-Nightfall-v4.0.zip) | 18 new recruits and 3 new three-phase bosses. |
 
 ### 3.x
 
-| Download | Release | Size | Highlights |
-| --- | --- | --- | --- |
-| [3.9.1](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/3.9.1) | Fury of the Hunt | 66.4 MB | Three bosses change tactics mid-fight. Watch their crests for a warning. |
-| [3.8](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/3.8) | High Tide | 70.3 MB | Larger fleets, shipyards, mines and coastal defenses. |
-| [3.7](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/3.7) | Titans of the Tide | 70.3 MB | Two naval titans join the fleets. |
-| [3.6](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/3.6) | Rise of the Colossi | 66.7 MB | Three larger bosses, restored siege weapons and bigger strongholds. |
-| [3.5](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/3.5) | Wild Hunt | 59.7 MB | Three roaming bosses, bounty rewards, and 14 redesigned naval units. |
-| [3.4](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/3.4) | Tides of War | 51.5 MB | Two fleets, six sea structures, and upgraded castles and defenses. |
-| [3.3](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/3.3) | Wings of Dragonfall | 44.7 MB | New flight, combat, and death animations for eight flying creatures. |
-| [3.2](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/3.2) | Dragonfall | 40.0 MB | Dragons and demons join the war, with three tiers for every building. |
-| [3.1](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/3.1) | Ancient Legions | 32.3 MB | Redesigned chariots, infantry, siege crews, and spellcasters. |
-| [3.0](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/3.0) | Ancient Legions | 25.1 MB | Thirty warriors inspired by ancient armies join the two factions. |
+| Version | Release | Size | Downloads | Highlights |
+| --- | --- | --- | --- | --- |
+| [v3.9.1](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/v3.9.1) | Fury of the Hunt | 66.4 MB | [.rwmod](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v3.9.1/Sunforge-Nightfall-v3.9.1.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v3.9.1/Sunforge-Nightfall-v3.9.1.zip) | Three bosses change tactics mid-fight. Watch their crests for a warning. |
+| [v3.8](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/v3.8) | High Tide | 70.3 MB | [.rwmod](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v3.8/Sunforge-Nightfall-v3.8.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v3.8/Sunforge-Nightfall-v3.8.zip) | Larger fleets, shipyards, mines and coastal defenses. |
+| [v3.7](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/v3.7) | Titans of the Tide | 70.3 MB | [.rwmod](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v3.7/Sunforge-Nightfall-v3.7.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v3.7/Sunforge-Nightfall-v3.7.zip) | Two naval titans join the fleets. |
+| [v3.6](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/v3.6) | Rise of the Colossi | 66.7 MB | [.rwmod](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v3.6/Sunforge-Nightfall-v3.6.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v3.6/Sunforge-Nightfall-v3.6.zip) | Three larger bosses, restored siege weapons and bigger strongholds. |
+| [v3.5](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/v3.5) | Wild Hunt | 59.7 MB | [.rwmod](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v3.5/Sunforge-Nightfall-v3.5.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v3.5/Sunforge-Nightfall-v3.5.zip) | Three roaming bosses, bounty rewards, and 14 redesigned naval units. |
+| [v3.4](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/v3.4) | Tides of War | 51.5 MB | [.rwmod](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v3.4/Sunforge-Nightfall-v3.4.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v3.4/Sunforge-Nightfall-v3.4.zip) | Two fleets, six sea structures, and upgraded castles and defenses. |
+| [v3.3](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/v3.3) | Wings of Dragonfall | 44.7 MB | [.rwmod](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v3.3/Sunforge-Nightfall-v3.3.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v3.3/Sunforge-Nightfall-v3.3.zip) | New flight, combat, and death animations for eight flying creatures. |
+| [v3.2](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/v3.2) | Dragonfall | 40.0 MB | [.rwmod](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v3.2/Sunforge-Nightfall-v3.2.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v3.2/Sunforge-Nightfall-v3.2.zip) | Dragons and demons join the war, with three tiers for every building. |
+| [v3.1](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/v3.1) | Ancient Legions | 32.3 MB | [.rwmod](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v3.1/Sunforge-Nightfall-v3.1.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v3.1/Sunforge-Nightfall-v3.1.zip) | Redesigned chariots, infantry, siege crews, and spellcasters. |
+| [v3.0](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/v3.0) | Ancient Legions | 25.1 MB | [.rwmod](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v3.0/Sunforge-Nightfall-v3.0.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v3.0/Sunforge-Nightfall-v3.0.zip) | Thirty warriors inspired by ancient armies join the two factions. |
 
 ### 2.x and the original
 
-| Download | Release | Size | Highlights |
-| --- | --- | --- | --- |
-| [2.9](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/2.9) | Golden Kingdom | 23.4 MB | Sunforge gains new medieval castles, towers, and golden armor. |
-| [2.8](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/2.8) | Nightfall Reborn | 23.4 MB | The undead faction gets its own architecture. |
-| [2.7](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/2.7) | Last Stand | 23.0 MB | Animated falls, airborne crashes, and new battlefield effects. |
-| [2.6](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/2.6) | March of the Legions | 21.4 MB | New idle stances, walking cycles, and attacks for all 40 recruits. |
-| [2.5](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/2.5) | Living Strongholds | 16.6 MB | Animated strongholds, mines, and beacons for both sides. |
-| [2.4](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/2.4) | Siegecraft | 14.7 MB | Ten siege defenses aim at targets and animate between shots. |
-| [2.3](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/2.3) | Siege | 16.4 MB | Ten ancient siege defenses and two battle music tracks. |
-| [2.2](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/2.2) | Aftermath | 7.4 MB | Forty-five sound effects and new battlefield remains. |
-| [2.1](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/2.1) | Battlefront | 6.1 MB | Research permanent bonuses and hear new combat sounds. |
-| [2.0](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/2.0) | Sunforge vs Nightfall | 5.7 MB | Nightfall arrives with faction selection and a 40-unit roster. |
-| [original](https://sunforge-nightfall.palawan-3494.chatgpt.site/#download/original) | Sunforge Legion | 1.9 MB | The original single-faction army with 12 fighters and workers. |
+| Version | Release | Size | Downloads | Highlights |
+| --- | --- | --- | --- | --- |
+| [v2.9](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/v2.9) | Golden Kingdom | 23.4 MB | [.rwmod](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v2.9/Sunforge-Nightfall-v2.9.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v2.9/Sunforge-Nightfall-v2.9.zip) | Sunforge gains new medieval castles, towers, and golden armor. |
+| [v2.8](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/v2.8) | Nightfall Reborn | 23.4 MB | [.rwmod](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v2.8/Sunforge-Nightfall-v2.8.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v2.8/Sunforge-Nightfall-v2.8.zip) | The undead faction gets its own architecture. |
+| [v2.7](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/v2.7) | Last Stand | 23.0 MB | [.rwmod](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v2.7/Sunforge-Nightfall-v2.7.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v2.7/Sunforge-Nightfall-v2.7.zip) | Animated falls, airborne crashes, and new battlefield effects. |
+| [v2.6](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/v2.6) | March of the Legions | 21.4 MB | [.rwmod](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v2.6/Sunforge-Nightfall-v2.6.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v2.6/Sunforge-Nightfall-v2.6.zip) | New idle stances, walking cycles, and attacks for all 40 recruits. |
+| [v2.5](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/v2.5) | Living Strongholds | 16.6 MB | [.rwmod](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v2.5/Sunforge-Nightfall-v2.5.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v2.5/Sunforge-Nightfall-v2.5.zip) | Animated strongholds, mines, and beacons for both sides. |
+| [v2.4](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/v2.4) | Siegecraft | 14.7 MB | [.rwmod](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v2.4/Sunforge-Nightfall-v2.4.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v2.4/Sunforge-Nightfall-v2.4.zip) | Ten siege defenses aim at targets and animate between shots. |
+| [v2.3](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/v2.3) | Siege | 16.4 MB | [.rwmod](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v2.3/Sunforge-Nightfall-v2.3.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v2.3/Sunforge-Nightfall-v2.3.zip) | Ten ancient siege defenses and two battle music tracks. |
+| [v2.2](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/v2.2) | Aftermath | 7.4 MB | [.rwmod](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v2.2/Sunforge-Nightfall-v2.2.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v2.2/Sunforge-Nightfall-v2.2.zip) | Forty-five sound effects and new battlefield remains. |
+| [v2.1](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/v2.1) | Battlefront | 6.1 MB | [.rwmod](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v2.1/Sunforge-Nightfall-v2.1.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v2.1/Sunforge-Nightfall-v2.1.zip) | Research permanent bonuses and hear new combat sounds. |
+| [v2.0](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/v2.0) | Sunforge vs Nightfall | 5.7 MB | [.rwmod](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v2.0/Sunforge-Nightfall-v2.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/v2.0/Sunforge-Nightfall-v2.zip) | Nightfall arrives with faction selection and a 40-unit roster. |
+| [original](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/tag/original) | Sunforge Legion | 1.9 MB | [.rwmod](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/original/Sunforge-Legion.rwmod) · [ZIP](https://github.com/kurtladica/Sunforge-vs.-Nightfall/releases/download/original/Sunforge-Legion.zip) | The original single-faction army with 12 fighters and workers. |
 
-[Back to the roster](#recruitment-guide) · [Archive checks](SYNC.md)
+[Back to the roster](#recruitment-guide) · [Release checks](SYNC.md)
 
-Game portraits and statistics come from the Tidewing v4.3 unit configurations. The animated encyclopedia in the archive preserves the v3.6 roster. Third-party audio has separate terms. See the in-game credits and keep the audio with the mod.
+Game portraits and statistics come from the Tidewing v4.3 unit configurations. The animated encyclopedia on the private site preserves the v3.6 roster. Third-party audio has separate terms. See the in-game credits and keep the audio with the mod.

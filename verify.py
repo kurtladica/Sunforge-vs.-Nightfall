@@ -1,39 +1,57 @@
-"""Check the static download archive and its matching animated roster."""
-import base64
+"""Verify the release index, local media and animation data. Optionally verify a download folder."""
+from pathlib import Path
 import collections
 import hashlib
-import io
 import json
-from pathlib import Path
+import re
+import sys
 import zipfile
 
-root = Path(__file__).resolve().parent / "archive"
-store = root / "stash"
-manifests = sorted(store.glob("*.json"))
-assert len(manifests) >= 22
-assert {'3.6','3.7','3.8','3.9.1','eclipse-strait'} <= {p.stem for p in manifests}
-for entry in manifests:
-    release = json.loads(entry.read_bytes())
-    output = bytearray(release["bytes"])
-    for name, length, ranges in release["parts"]:
-        block = (store / name).read_bytes()
-        assert len(block) == length
-        assert hashlib.sha256(block).hexdigest().startswith(Path(name).stem)
-        for start, size, offset in ranges:
-            output[offset:offset+size] = block[start:start+size]
-    assert hashlib.sha256(output).hexdigest() == release["sha256"], entry
-    with zipfile.ZipFile(io.BytesIO(output)) as mod:
-        assert mod.testzip() is None and "mod-info.txt" in mod.namelist()
-        if entry.stem == "3.6":
-            book = json.loads((root / "roster.json").read_bytes())
-            for image, (key, offset, length, _, _) in book["assets"].items():
-                with (store / key).open("rb") as f:
-                    f.seek(offset)
-                    assert f.read(length) == mod.read(image), image
-    head, tail = map(base64.b64decode, release["zip"])
-    with zipfile.ZipFile(io.BytesIO(head + output + tail)) as wrapper:
-        assert wrapper.read(release["filename"]) == output
-    print("OK", release["filename"])
+base = Path(__file__).resolve().parent
+root = base / "site"
+store = root / "media"
+checks = {}
+for line in (base / "SHA256SUMS").read_text().splitlines():
+    sha, name = line.split("  ")
+    assert re.fullmatch("[0-9a-f]{64}", sha) and name not in checks and Path(name).name == name
+    checks[name] = sha
+assert len(checks) == 53
+guide = (base / 'README.md').read_text()
+links = re.findall(r'https://github.com/kurtladica/Sunforge-vs\.-Nightfall/releases/download/([^/ )]+)/([^ )]+)', guide)
+assert {name for tag,name in links} == set(checks)
+assert ('v4.3', 'Shattered-Crowns-Maps.rwmod') in links
+assert 'archive/' not in guide
+for image in re.findall(r'!\[[^]]*\]\(([^)]+)\)', guide):
+    assert (base / image).is_file(), image
+scripts = (root / 'release-files.js').read_text()
+entries = json.loads(scripts[scripts.index('{'):scripts.index('};')+1])
+assert len(entries) == 26 and 'eclipse-strait' in entries
+for key, (tag,mod,wrapper) in entries.items():
+    assert (tag,mod) in links and wrapper == Path(mod).with_suffix('.zip').name
+    assert wrapper in checks and (tag,wrapper) in links
+    assert tag == ('v3.9.1' if key=='eclipse-strait' else 'original' if key=='original' else 'v'+key)
+maps = base / 'maps' / 'Shattered-Crowns-Maps.rwmod'
+assert hashlib.sha256(maps.read_bytes()).hexdigest() == checks[maps.name]
+if len(sys.argv) == 2:
+    folder = Path(sys.argv[1])
+    for name, sha in checks.items():
+        path = folder / name
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == sha, name
+        with zipfile.ZipFile(path) as package:
+            assert package.testzip() is None
+            if path.suffix == '.zip':
+                mod = path.with_suffix('.rwmod').name
+                assert package.namelist() == [mod]
+                assert hashlib.sha256(package.read(mod)).hexdigest() == checks[mod]
+    print('Verified all 53 downloaded files.')
+book = json.loads((root / "roster.json").read_bytes())
+video = json.loads((store / 'tidewing-preview.json').read_bytes())
+expected = {v[0] for v in book['assets'].values()} | {v[0] for v in video['parts']}
+assert expected == {p.name for p in store.glob('*.bin')}
+for name in expected:
+    assert hashlib.sha256((store/name).read_bytes()).hexdigest().startswith(Path(name).stem)
+for image, (block, offset, length, _, _) in book['assets'].items():
+    assert offset >= 0 and length > 0 and offset + length <= (store/block).stat().st_size, image
 units = book["roster"]
 assert collections.Counter(u["faction"] for u in units) == {"Sunforge": 46, "Nightfall": 46, "Bosses": 3}
 assert len({u["id"] for u in units}) == 95
@@ -52,4 +70,4 @@ for u in units:
         assert b['attack'][1]+1==b['cols']*b['step']
     action = "attack" if u["armed"] else "work"
     assert action in u.get("raised", u["main"]["body"])
-print(f"Verified {len(manifests)-1} releases, Eclipse Strait and 95 encyclopedia entries.")
+print('Verified links for 25 releases, both maps, media blocks and 95 animated entries.')
